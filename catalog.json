@@ -270,7 +270,13 @@
       "group-lead-riku-shop.png",
       "group-lead-kai-microscope.png",
       "group-lead-tsuki-ironbar.png",
-      "group-lead-nami-speech.png"
+      "group-lead-nami-speech.png",
+      "group-clear-medals.png",
+      "group-clear-star.png",
+      "group-clear-crown.png",
+      "group-clear-treasure.png",
+      "group-clear-gem.png",
+      "group-clear-rainbow.png"
     ],
     "usage": {
       "standing": "トップ画面・紹介ページ",
@@ -314,7 +320,13 @@
       "lead-riku-shop": "お店やさんごっこで買い物をする、学習画面向けの集合画像",
       "lead-kai-microscope": "顕微鏡で観察する、学習画面向けの集合画像",
       "lead-tsuki-ironbar": "鉄棒で逆上がりをする、学習画面向けの集合画像",
-      "lead-nami-speech": "教室で発表をする、学習画面向けの集合画像"
+      "lead-nami-speech": "教室で発表をする、学習画面向けの集合画像",
+      "clear-medals": "金メダルをかけて喜ぶ、クリア・お祝い画面向けの集合画像",
+      "clear-star": "大きな金の星を囲んで喜ぶ、クリア・お祝い画面向けの集合画像",
+      "clear-crown": "大きな金の王冠を掲げて喜ぶ、クリア・お祝い画面向けの集合画像",
+      "clear-treasure": "開いた宝箱を囲んで喜ぶ、クリア・お祝い画面向けの集合画像",
+      "clear-gem": "大きな虹色の宝石を囲んで喜ぶ、クリア・お祝い画面向けの集合画像",
+      "clear-rainbow": "虹のアーチの下でジャンプして喜ぶ、クリア・お祝い画面向けの集合画像"
     },
     "daily": {
       "basePath": "assets/groups/daily",
