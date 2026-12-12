@@ -276,7 +276,15 @@
       "group-clear-crown.png",
       "group-clear-treasure.png",
       "group-clear-gem.png",
-      "group-clear-rainbow.png"
+      "group-clear-rainbow.png",
+      "group-jump-cheer.png",
+      "group-walk-parade.png",
+      "group-welcome.png",
+      "group-running.png",
+      "group-circle.png",
+      "group-standing-peace.png",
+      "group-sky.jpg",
+      "group-walk-smile.png"
     ],
     "usage": {
       "standing": "トップ画面・紹介ページ",
@@ -326,7 +334,15 @@
       "clear-crown": "大きな金の王冠を掲げて喜ぶ、クリア・お祝い画面向けの集合画像",
       "clear-treasure": "開いた宝箱を囲んで喜ぶ、クリア・お祝い画面向けの集合画像",
       "clear-gem": "大きな虹色の宝石を囲んで喜ぶ、クリア・お祝い画面向けの集合画像",
-      "clear-rainbow": "虹のアーチの下でジャンプして喜ぶ、クリア・お祝い画面向けの集合画像"
+      "clear-rainbow": "虹のアーチの下でジャンプして喜ぶ、クリア・お祝い画面向けの集合画像",
+      "jump-cheer": "6人がジャンプして喜ぶ、スタート・お祝い画面向けの集合画像",
+      "walk-parade": "6人が並んで手をふりながら歩く、登校・スタート画面向けの集合画像",
+      "welcome": "手をのばして迎える、スタート画面向けの集合画像",
+      "running": "6人が横一列で走る、運動・挑戦画面向けの集合画像",
+      "circle": "上から見た円陣、仲間・チームワーク向けの集合画像",
+      "standing-peace": "並んでピース、紹介・スタート画面向けの集合画像",
+      "sky": "青空の下の集合写真、トップ画面・紹介向けの集合画像",
+      "walk-smile": "6人が笑顔で手を広げて歩く、登校・スタート画面向けの集合画像"
     },
     "daily": {
       "basePath": "assets/groups/daily",
