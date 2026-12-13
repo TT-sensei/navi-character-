@@ -96,11 +96,11 @@ const fantasyGroups=[
   {id:'initial/group-fantasy-celebration',label:'初期案｜クエスト成功・お祝い'},
   {id:'initial/group-fantasy-training',label:'初期案｜練習場・作戦会議'}
 ];
-const grid=document.querySelector('#characterGrid'),library=document.querySelector('#libraryCard'),assetGrid=document.querySelector('#assetGrid'),groupGrid=document.querySelector('#groupGrid'),backgroundLibrary=document.querySelector('#backgroundLibrary'),backgroundGrid=document.querySelector('#backgroundGrid'),backgroundCount=document.querySelector('#backgroundCount'),usage=document.querySelector('#usageModal'),usageImage=document.querySelector('#usageImage'),usageTitle=document.querySelector('#usageTitle'),usageCode=document.querySelector('#usageCode'),copyButton=document.querySelector('#copyButton'),copyStatus=document.querySelector('#copyStatus'),webDownload=document.querySelector('#webDownload'),originalDownload=document.querySelector('#originalDownload'),title=document.querySelector('#libraryTitle'),count=document.querySelector('#libraryCount'),modeTabs=document.querySelector('.mode-tabs'),tabs=document.querySelector('.tabs'),monsterLibrary=document.querySelector('#monsterLibrary'),monsterGrid=document.querySelector('#monsterGrid'),monsterCount=document.querySelector('#monsterCount'),monsterFilters=document.querySelector('#monsterFilters'),monsterGroups=document.querySelector('#monsterGroups'),groupLibrary=document.querySelector('#groupLibrary');
+const grid=document.querySelector('#characterGrid'),library=document.querySelector('#libraryCard'),assetGrid=document.querySelector('#assetGrid'),groupGrid=document.querySelector('#groupGrid'),backgroundLibrary=document.querySelector('#backgroundLibrary'),backgroundGrid=document.querySelector('#backgroundGrid'),backgroundCount=document.querySelector('#backgroundCount'),usage=document.querySelector('#usageModal'),usageImage=document.querySelector('#usageImage'),usageTitle=document.querySelector('#usageTitle'),usageCode=document.querySelector('#usageCode'),copyButton=document.querySelector('#copyButton'),copyStatus=document.querySelector('#copyStatus'),webDownload=document.querySelector('#webDownload'),originalDownload=document.querySelector('#originalDownload'),title=document.querySelector('#libraryTitle'),count=document.querySelector('#libraryCount'),modeTabs=document.querySelector('.mode-tabs'),tabs=document.querySelector('.tabs'),monsterLibrary=document.querySelector('#monsterLibrary'),monsterGrid=document.querySelector('#monsterGrid'),monsterCount=document.querySelector('#monsterCount'),monsterFilters=document.querySelector('#monsterFilters'),monsterGroups=document.querySelector('#monsterGroups'),monsterAttrFilters=document.querySelector('#monsterAttrFilters'),groupLibrary=document.querySelector('#groupLibrary');
 const fantasyGroupLibrary=document.querySelector('#fantasyGroupLibrary'),fantasyGroupGrid=document.querySelector('#fantasyGroupGrid'),fantasyGroupCount=document.querySelector('#fantasyGroupCount');
 const itemsLibrary=document.querySelector('#itemsLibrary'),itemsGrid=document.querySelector('#itemsGrid'),itemsCount=document.querySelector('#itemsCount');
 const wordsLibrary=document.querySelector('#wordsLibrary'),wordsGrid=document.querySelector('#wordsGrid'),wordsCount=document.querySelector('#wordsCount');
-let mode='standard',selected=null,tab='fullbody',monsterFilter='all',monsterGroup='all';
+let mode='standard',selected=null,tab='fullbody',monsterFilter='all',monsterGroup='all',monsterAttribute='all';
 
 const schoolItems=[
   {id:'randoseru',label:'ランドセル',cat:'学用品'},
@@ -326,15 +326,41 @@ function renderWords(){if(!wordsGrid)return;const rows=['all','あ行','か行',
 function renderBackgrounds(){if(!backgroundGrid)return;backgroundCount.textContent=`${dailyBackgrounds.length} files`;backgroundGrid.innerHTML=dailyBackgrounds.map(item=>{const webPath=`assets/web/backgrounds/daily/${item.id}.webp`;const originalPath=`assets/backgrounds/daily/${item.id}.png`;return`<button class="background-item" data-path="${webPath}" data-original="${originalPath}" data-label="${item.label}"><img src="${webPath}" alt="${item.label}"><span>${item.label}</span><small>日常背景 / 16:9 / WebP・PNG</small></button>`}).join('');const fantasyBgGrid=document.querySelector('#fantasyBackgroundGrid');if(fantasyBgGrid){fantasyBgGrid.innerHTML=fantasyBackgrounds.map(([id,label])=>{const webPath=`assets/web/fantasy/backgrounds/${id}.webp`;const originalPath=`assets/fantasy/backgrounds/${id}.png`;return`<button class="background-item" data-path="${webPath}" data-original="${originalPath}" data-label="${label}"><img src="${webPath}" alt="${label}"><span>${label}</span><small>ファンタジー背景 / 16:9 / WebP・PNG</small></button>`}).join('');}backgroundCount.textContent=`${dailyBackgrounds.length+fantasyBackgrounds.length} files`;}
 let fantasySceneItems=[];
 function renderFantasyGroups(){if(!fantasyGroupGrid)return;const catItems=fantasySceneItems.map(it=>({web:it.web,original:it.original,label:it.label}));const initialItems=fantasyGroups.filter(g=>g.id.startsWith('initial/')).map(item=>({web:`assets/web/fantasy/groups/${item.id}.webp`,original:`assets/fantasy/groups/${item.id}.png`,label:item.label}));const items=catItems.length?[...catItems,...initialItems]:fantasyGroups.map(item=>({web:`assets/web/fantasy/groups/${item.id}.webp`,original:`assets/fantasy/groups/${item.id}.png`,label:item.label}));fantasyGroupCount.textContent=`${items.length} files`;fantasyGroupGrid.innerHTML=items.map(it=>`<button class="group-item fantasy-group-item" data-path="${it.web}" data-original="${it.original}" data-label="${esc(it.label)}"><img src="${it.web}" alt="${esc(it.label)}" loading="lazy"><span>${esc(it.label)}<small>ファンタジー集合 / WebP・PNG</small></span></button>`).join('');}
+/* ===== ナビアン属性（2026-12-13：catalog.json の fantasy.monsters.attributes から読む）===== */
+const monsterAttributeLabels={fire:'火',grass:'草',water:'水',wind:'風',light:'光',dark:'闇'};
+let monsterAttributeOf={},monsterAttributeColors={};
+const monsterAttrOfName=name=>monsterAttributeOf[name.replace(/-evolved$/,'').replace(/-lastevo$/,'')]||'';
+const monsterAttrColor=attr=>attr==='wind'?'#9E9E9E':(monsterAttributeColors[attr]||'');
+const monsterAttrBadge=attr=>{if(!attr)return '';const bg=monsterAttributeColors[attr]||'#ffffff';const fg=attr==='dark'?'#ffffff':'#333333';const border=attr==='wind'?'1px solid #9E9E9E':'none';return '<i class="monster-attr" style="background:'+bg+';color:'+fg+';border:'+border+'">'+monsterAttributeLabels[attr]+'</i>';};
+const monsterAttrStyle=attr=>{if(!attr)return '';return ' style="border:2px solid '+monsterAttrColor(attr)+'"';};
+async function initMonsterAttributes(){
+  try{
+    const res=await fetch('catalog.json');if(!res.ok)throw new Error('catalog');
+    const cat=await res.json();const m=cat.fantasy&&cat.fantasy.monsters;
+    if(!m||!m.attributes||!m.attributeColors)throw new Error('attributes');
+    monsterAttributeOf=Object.assign({},m.attributes.zako||{},m.attributes.boss||{});
+    monsterAttributeColors=m.attributeColors;
+    const box=document.querySelector('#monsterAttrFilters');
+    if(box){
+      box.querySelectorAll('[data-monster-attribute]').forEach(b=>{
+        const a=b.dataset.monsterAttribute;const dot=b.querySelector('.attr-dot');
+        if(dot&&a&&a!=='all'){dot.style.background=a==='wind'?'#ffffff':(monsterAttributeColors[a]||'');if(a==='wind')dot.style.border='1px solid #9E9E9E';}
+      });
+      box.hidden=false;
+    }
+    if(monsterView==='chain')renderChains();else renderMonsterCards();
+  }catch(e){/* 属性が読めないときは色なし・属性しぼり込みなしで従来どおり */}
+}
+initMonsterAttributes();
 function renderMonsterCards(filter=monsterFilter,group=monsterGroup){
   const sets=filter==='all'?fantasyMonsterSets:fantasyMonsterSets.filter(set=>set.id===filter);
-  const cards=sets.flatMap(set=>set.names.map(name=>({set,name,label:monsterLabel(name),group:monsterGroupAssignments[name]||1}))).filter(item=>group==='all'||item.group===Number(group)).filter(item=>!monsterQuery||item.label.includes(monsterQuery));
+  const cards=sets.flatMap(set=>set.names.map(name=>({set,name,label:monsterLabel(name),group:monsterGroupAssignments[name]||1,attr:monsterAttrOfName(name)}))).filter(item=>group==='all'||item.group===Number(group)).filter(item=>monsterAttribute==='all'||item.attr===monsterAttribute).filter(item=>!monsterQuery||item.label.includes(monsterQuery));
   monsterCount.textContent=cards.length+'体';
   monsterGrid.innerHTML=cards.map(item=>{
     const webPath='assets/web/fantasy/'+item.set.path+'/'+item.name+'.webp';
     const originalPath='assets/fantasy/'+item.set.path+'/'+item.name+'.png';
     const label=item.set.label+'｜'+item.label;
-    return '<button class="monster-item" data-path="'+webPath+'" data-original="'+originalPath+'" data-label="'+label+'"><img src="'+webPath+'" alt="'+label+'"><span>'+item.label+'</span><small>'+item.set.label+'／グループ'+item.group+'</small></button>';
+    return '<button class="monster-item"'+monsterAttrStyle(item.attr)+' data-attr="'+item.attr+'" data-path="'+webPath+'" data-original="'+originalPath+'" data-label="'+label+'"><img src="'+webPath+'" alt="'+label+'"><span>'+item.label+'</span><small>'+item.set.label+'／グループ'+item.group+'</small>'+monsterAttrBadge(item.attr)+'</button>';
   }).join('');
   document.querySelectorAll('[data-monster-filter]').forEach(button=>{
     const active=button.dataset.monsterFilter===filter;
@@ -343,6 +369,11 @@ function renderMonsterCards(filter=monsterFilter,group=monsterGroup){
   });
   document.querySelectorAll('[data-monster-group]').forEach(button=>{
     const active=button.dataset.monsterGroup===String(group);
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-selected',String(active));
+  });
+  document.querySelectorAll('[data-monster-attribute]').forEach(button=>{
+    const active=button.dataset.monsterAttribute===monsterAttribute;
     button.classList.toggle('active',active);
     button.setAttribute('aria-selected',String(active));
   });
@@ -376,6 +407,7 @@ modeTabs.addEventListener('click',e=>{
   if(isMonsters){
     monsterFilter='all';
     monsterGroup='all';
+    monsterAttribute='all';
     renderMonsterCards();
   }
   if(isFantasy)setupFantasyPreview();
@@ -416,6 +448,12 @@ monsterFilters.addEventListener('click',e=>{
   monsterFilter=b.dataset.monsterFilter;
   monsterGroup='all';
   renderMonsterCards();
+});
+monsterAttrFilters.addEventListener('click',e=>{
+  const b=e.target.closest('[data-monster-attribute]');
+  if(!b)return;
+  monsterAttribute=b.dataset.monsterAttribute;
+  if(monsterView==='chain')renderChains();else renderMonsterCards();
 });
 assetGrid.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});
 monsterGrid.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});
@@ -480,8 +518,8 @@ syncQuickCats();
 document.querySelector('#itemCats')?.addEventListener('click',e=>{const b=e.target.closest('[data-item-cat]');if(!b)return;itemCat=b.getAttribute('data-item-cat');renderItems();});
 document.querySelector('#wordRows')?.addEventListener('click',e=>{const b=e.target.closest('[data-word-row]');if(!b)return;wordRow=b.getAttribute('data-word-row');renderWords();});
 /* monster search + chain view */
-function renderChains(){const box=document.querySelector('#monsterChains');if(!box)return;const zakoSet=fantasyMonsterSets.find(x=>x.id==='zako');const evoSet=fantasyMonsterSets.find(x=>x.id==='zakoEvolved');const lastSet=fantasyMonsterSets.find(x=>x.id==='zakoLastevo');const stage=function(set,name,tag){if(!set||set.names.indexOf(name)<0)return '<div class="monster-item chain-empty"></div>';const web='assets/web/fantasy/'+set.path+'/'+name+'.webp';const orig='assets/fantasy/'+set.path+'/'+name+'.png';const label=set.label+'｜'+monsterLabel(name);return '<button class="monster-item" data-path="'+web+'" data-original="'+orig+'" data-label="'+label+'"><img src="'+web+'" alt="'+label+'" loading="lazy"><span>'+monsterLabel(name)+'</span><small>'+tag+'／グループ'+(monsterGroupAssignments[name.replace(/-evolved$/,'').replace(/-lastevo$/,'')]||1)+'</small></button>';};
-const rows=zakoSet.names.map(base=>({base:base,group:monsterGroupAssignments[base]||1})).filter(r=>monsterGroup==='all'||r.group===Number(monsterGroup)).filter(r=>!monsterQuery||monsterLabel(r.base).indexOf(monsterQuery)>=0||monsterLabel(r.base+'-evolved').indexOf(monsterQuery)>=0||monsterLabel(r.base+'-lastevo').indexOf(monsterQuery)>=0);
+function renderChains(){const box=document.querySelector('#monsterChains');if(!box)return;const zakoSet=fantasyMonsterSets.find(x=>x.id==='zako');const evoSet=fantasyMonsterSets.find(x=>x.id==='zakoEvolved');const lastSet=fantasyMonsterSets.find(x=>x.id==='zakoLastevo');const stage=function(set,name,tag){if(!set||set.names.indexOf(name)<0)return '<div class="monster-item chain-empty"></div>';const web='assets/web/fantasy/'+set.path+'/'+name+'.webp';const orig='assets/fantasy/'+set.path+'/'+name+'.png';const label=set.label+'｜'+monsterLabel(name);const attr=monsterAttrOfName(name);return '<button class="monster-item"'+monsterAttrStyle(attr)+' data-attr="'+attr+'" data-path="'+web+'" data-original="'+orig+'" data-label="'+label+'"><img src="'+web+'" alt="'+label+'" loading="lazy"><span>'+monsterLabel(name)+'</span><small>'+tag+'／グループ'+(monsterGroupAssignments[name.replace(/-evolved$/,'').replace(/-lastevo$/,'')]||1)+'</small>'+monsterAttrBadge(attr)+'</button>';};
+const rows=zakoSet.names.map(base=>({base:base,group:monsterGroupAssignments[base]||1})).filter(r=>monsterGroup==='all'||r.group===Number(monsterGroup)).filter(r=>monsterAttribute==='all'||monsterAttrOfName(r.base)===monsterAttribute).filter(r=>!monsterQuery||monsterLabel(r.base).indexOf(monsterQuery)>=0||monsterLabel(r.base+'-evolved').indexOf(monsterQuery)>=0||monsterLabel(r.base+'-lastevo').indexOf(monsterQuery)>=0);
 box.innerHTML=rows.length?rows.map(r=>'<div><p class="chain-group">'+esc(monsterLabel(r.base))+'の進化（グループ'+r.group+'）</p><div class="chain-row">'+stage(zakoSet,r.base,'ナビアン')+'<span class="chain-arrow">→</span>'+stage(evoSet,r.base+'-evolved','エボナビ')+'<span class="chain-arrow">→</span>'+stage(lastSet,r.base+'-lastevo','ラスエボ')+'</div></div>').join(''):'<p class="scene-empty">見つかりませんでした。検索のことばを変えてみてください。</p>';
 monsterCount.textContent=rows.length+'組の進化';}
 function setMonsterView(v){monsterView=v;const g=document.querySelector('#monsterGrid');const c=document.querySelector('#monsterChains');const bg=document.querySelector('#monsterViewGrid');const bc=document.querySelector('#monsterViewChain');if(bg)bg.classList.toggle('active',v==='grid');if(bc)bc.classList.toggle('active',v==='chain');if(g)g.hidden=v!=='grid';if(c)c.hidden=v!=='chain';if(v==='chain')renderChains();else renderMonsterCards();}
