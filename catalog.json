@@ -2885,7 +2885,11 @@
         "group-fantasy-actionsky.png",
         "group-fantasy-actioncave.png",
         "group-fantasy-actiondash.png",
-        "group-fantasy-festival.png"
+        "group-fantasy-festival.png",
+        "group-navian-meadow.png",
+        "group-navian-beach.png",
+        "group-navian-snow.png",
+        "group-navian-festival.png"
       ],
       "usage": {
         "group-fantasy-town": "ファンタジーの町・出発",
@@ -2923,7 +2927,11 @@
         "group-fantasy-actionsky": "空の島のアクション（6人全員）",
         "group-fantasy-actioncave": "洞窟のアクション（6人全員）",
         "group-fantasy-actiondash": "夕日のダッシュ（6人全員）",
-        "group-fantasy-festival": "町のお祭り（6人全員）"
+        "group-fantasy-festival": "町のお祭り（6人全員）",
+        "group-navian-meadow": "ナビアン集合・草原",
+        "group-navian-beach": "ナビアン集合・海辺",
+        "group-navian-snow": "ナビアン集合・雪と温泉",
+        "group-navian-festival": "ナビアン集合・お祭り"
       },
       "initial": {
         "basePath": "assets/fantasy/groups/initial",
