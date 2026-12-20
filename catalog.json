@@ -2897,7 +2897,11 @@
         "group-navian-training.png",
         "group-navian-dojo.png",
         "group-navian-mockbattle.png",
-        "group-navian-magicshow.png"
+        "group-navian-magicshow.png",
+        "group-navian-lastbattle.png",
+        "group-navian-lastcastle.png",
+        "group-navian-lastsky.png",
+        "group-navian-evoadventure.png"
       ],
       "usage": {
         "group-fantasy-town": "ファンタジーの町・出発",
@@ -2947,7 +2951,11 @@
         "group-navian-training": "ナビアン集合・練習場",
         "group-navian-dojo": "ナビアン集合・朝の修行",
         "group-navian-mockbattle": "ナビアン集合・模擬バトル",
-        "group-navian-magicshow": "ナビアン集合・わざ発表会"
+        "group-navian-magicshow": "ナビアン集合・わざ発表会",
+        "group-navian-lastbattle": "ラスエボ集合・決戦",
+        "group-navian-lastcastle": "ラスエボ集合・月夜の城",
+        "group-navian-lastsky": "ラスエボ集合・浮島",
+        "group-navian-evoadventure": "エボル集合・冒険の旅"
       },
       "initial": {
         "basePath": "assets/fantasy/groups/initial",
