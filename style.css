@@ -131,7 +131,7 @@ main,.site-header,footer{width:100%;min-width:0}
 .usage-chain-item img{width:100%;height:74px;object-fit:contain}
 .usage-chain-item span{font-size:11px;font-weight:800;text-align:center;line-height:1.3}
 .usage-chain-arrow{color:var(--blue);font-weight:800}
-#itemCats,#wordRows{margin-bottom:14px}
+#itemCats,#wordRows,#fantasyGroupFilters{margin-bottom:14px}
 .sticker-lab{margin-top:28px}
 @media(max-width:900px){.search-grid{grid-template-columns:repeat(3,1fr)}.quick-cats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.search-grid{grid-template-columns:repeat(2,1fr)}.quick-cats{grid-template-columns:1fr}.chain-row{flex-direction:column}.chain-arrow{transform:rotate(90deg)}.sticky-tools{top:6px}}
