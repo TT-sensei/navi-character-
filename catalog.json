@@ -2889,7 +2889,11 @@
         "group-navian-meadow.png",
         "group-navian-beach.png",
         "group-navian-snow.png",
-        "group-navian-festival.png"
+        "group-navian-festival.png",
+        "group-navian-picnic.png",
+        "group-navian-sky.png",
+        "group-navian-river.png",
+        "group-navian-camp.png"
       ],
       "usage": {
         "group-fantasy-town": "ファンタジーの町・出発",
@@ -2931,7 +2935,11 @@
         "group-navian-meadow": "ナビアン集合・草原",
         "group-navian-beach": "ナビアン集合・海辺",
         "group-navian-snow": "ナビアン集合・雪と温泉",
-        "group-navian-festival": "ナビアン集合・お祭り"
+        "group-navian-festival": "ナビアン集合・お祭り",
+        "group-navian-picnic": "ナビアン集合・ピクニック",
+        "group-navian-sky": "ナビアン集合・雲の上",
+        "group-navian-river": "ナビアン集合・川あそび",
+        "group-navian-camp": "ナビアン集合・キャンプ"
       },
       "initial": {
         "basePath": "assets/fantasy/groups/initial",
