@@ -2912,7 +2912,18 @@
         "group-navian-lastbattle.png",
         "group-navian-lastcastle.png",
         "group-navian-lastsky.png",
-        "group-navian-evoadventure.png"
+        "group-navian-evoadventure.png",
+        "group-navian-fantasy-picnic.png",
+        "group-navian-fantasy-campfire.png",
+        "group-navian-fantasy-river.png",
+        "group-navian-fantasy-festival.png",
+        "group-navian-fantasy-snow.png",
+        "group-navian-fantasy-beach.png",
+        "group-navian-fantasy-library.png",
+        "group-navian-fantasy-sakura.png",
+        "group-navian-fantasy-training.png",
+        "group-navian-fantasy-gate.png",
+        "group-navian-fantasy-victory.png"
       ],
       "usage": {
         "group-fantasy-town": "ファンタジーの町・出発",
@@ -2966,7 +2977,18 @@
         "group-navian-lastbattle": "ラスエボ集合・決戦",
         "group-navian-lastcastle": "ラスエボ集合・月夜の城",
         "group-navian-lastsky": "ラスエボ集合・浮島",
-        "group-navian-evoadventure": "エボル集合・冒険の旅"
+        "group-navian-evoadventure": "エボル集合・冒険の旅",
+        "group-navian-fantasy-picnic": "なかよし集合・草原ピクニック",
+        "group-navian-fantasy-campfire": "なかよし集合・焚き火キャンプ",
+        "group-navian-fantasy-river": "なかよし集合・川あそび",
+        "group-navian-fantasy-festival": "なかよし集合・町のお祭り",
+        "group-navian-fantasy-snow": "なかよし集合・雪あそび",
+        "group-navian-fantasy-beach": "なかよし集合・海辺の砂のお城",
+        "group-navian-fantasy-library": "なかよし集合・図書館で読み聞かせ",
+        "group-navian-fantasy-sakura": "なかよし集合・桜の下で花冠づくり",
+        "group-navian-fantasy-training": "なかよし集合・模擬バトル練習",
+        "group-navian-fantasy-gate": "なかよし集合・町の門を守ろう",
+        "group-navian-fantasy-victory": "なかよし集合・勝利の歓声"
       },
       "initial": {
         "basePath": "assets/fantasy/groups/initial",
