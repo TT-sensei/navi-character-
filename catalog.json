@@ -901,7 +901,11 @@
       "trophy.png",
       "gold-medal.png",
       "sotsugyo-album.png",
-      "hanataba.png"
+      "hanataba.png",
+      "shimenawa-kazari.png",
+      "nengajo.png",
+      "joya-no-kane.png",
+      "fukuwarai.png"
     ],
     "usage": {
       "randoseru": "ランドセル",
@@ -1082,7 +1086,11 @@
       "trophy": "トロフィー",
       "gold-medal": "金メダル",
       "sotsugyo-album": "卒業アルバム",
-      "hanataba": "花束"
+      "hanataba": "花束",
+      "shimenawa-kazari": "しめ縄飾り",
+      "nengajo": "年賀状",
+      "joya-no-kane": "除夜の鐘",
+      "fukuwarai": "福笑い"
     }
   },
   "words": {

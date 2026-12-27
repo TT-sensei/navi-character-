@@ -320,7 +320,11 @@ const schoolItems=[
   {id:'trophy',label:'トロフィー',cat:'季節・行事'},
   {id:'gold-medal',label:'金メダル',cat:'季節・行事'},
   {id:'sotsugyo-album',label:'卒業アルバム',cat:'季節・行事'},
-  {id:'hanataba',label:'花束',cat:'季節・行事'}
+  {id:'hanataba',label:'花束',cat:'季節・行事'},
+  {id:'shimenawa-kazari',label:'しめ縄飾り',cat:'季節・行事'},
+  {id:'nengajo',label:'年賀状',cat:'季節・行事'},
+  {id:'joya-no-kane',label:'除夜の鐘',cat:'季節・行事'},
+  {id:'fukuwarai',label:'福笑い',cat:'季節・行事'}
 ];
 const fantasyPresets=[
   {id:'forest-zako',label:'森のザコ戦',background:'forest',characterMode:'random',action:'attack',monsterMode:'selected',monster:'purun-little-magic-slime'},
