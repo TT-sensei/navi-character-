@@ -292,7 +292,23 @@ const schoolItems=[
   {id:'sotsugyo-shosho',label:'卒業証書の筒',cat:'季節・行事'},
   {id:'ensoku-bus',label:'遠足バス',cat:'乗り物・まち'},
   {id:'onpu',label:'音符',cat:'音楽'},
-  {id:'carnation',label:'カーネーション',cat:'季節・行事'}
+  {id:'carnation',label:'カーネーション',cat:'季節・行事'},
+  {id:'gomibako',label:'ゴミ箱',cat:'生活・安全'},
+  {id:'asagao-hachiue',label:'あさがおの鉢植え',cat:'理科・算数'},
+  {id:'tebukuro-muffler',label:'手袋とマフラー',cat:'生活・安全'},
+  {id:'hagoita',label:'羽子板',cat:'季節・行事'},
+  {id:'mesu-cylinder',label:'メスシリンダー',cat:'理科・算数'},
+  {id:'kodaiko',label:'小太鼓',cat:'音楽'},
+  {id:'takeuma',label:'竹馬',cat:'体育・外遊び'},
+  {id:'kingyobachi',label:'金魚鉢',cat:'理科・算数'},
+  {id:'houki-chiritori',label:'ほうきとちりとり',cat:'生活・安全'},
+  {id:'kyukyubako',label:'救急箱',cat:'生活・安全'},
+  {id:'sugoroku',label:'すごろく',cat:'体育・外遊び'},
+  {id:'shabondama',label:'シャボン玉',cat:'体育・外遊び'},
+  {id:'trump',label:'トランプ',cat:'体育・外遊び'},
+  {id:'puzzle',label:'パズル',cat:'体育・外遊び'},
+  {id:'mizudeppo',label:'水鉄砲',cat:'体育・外遊び'},
+  {id:'frisbee',label:'フリスビー',cat:'体育・外遊び'}
 ];
 const fantasyPresets=[
   {id:'forest-zako',label:'森のザコ戦',background:'forest',characterMode:'random',action:'attack',monsterMode:'selected',monster:'purun-little-magic-slime'},
