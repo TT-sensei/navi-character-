@@ -308,7 +308,19 @@ const schoolItems=[
   {id:'trump',label:'トランプ',cat:'体育・外遊び'},
   {id:'puzzle',label:'パズル',cat:'体育・外遊び'},
   {id:'mizudeppo',label:'水鉄砲',cat:'体育・外遊び'},
-  {id:'frisbee',label:'フリスビー',cat:'体育・外遊び'}
+  {id:'frisbee',label:'フリスビー',cat:'体育・外遊び'},
+  {id:'hidokei',label:'日時計',cat:'理科・算数'},
+  {id:'motor',label:'モーター',cat:'理科・算数'},
+  {id:'sentakumono',label:'洗濯物',cat:'生活・安全'},
+  {id:'hijou-mochidashi',label:'非常持ち出し袋',cat:'生活・安全'},
+  {id:'tamaire',label:'玉入れ',cat:'季節・行事'},
+  {id:'otoshidama',label:'お年玉袋',cat:'季節・行事'},
+  {id:'corsage',label:'コサージュ',cat:'季節・行事'},
+  {id:'christmas-wreath',label:'クリスマスリース',cat:'季節・行事'},
+  {id:'trophy',label:'トロフィー',cat:'季節・行事'},
+  {id:'gold-medal',label:'金メダル',cat:'季節・行事'},
+  {id:'sotsugyo-album',label:'卒業アルバム',cat:'季節・行事'},
+  {id:'hanataba',label:'花束',cat:'季節・行事'}
 ];
 const fantasyPresets=[
   {id:'forest-zako',label:'森のザコ戦',background:'forest',characterMode:'random',action:'attack',monsterMode:'selected',monster:'purun-little-magic-slime'},

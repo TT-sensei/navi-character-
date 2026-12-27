@@ -889,7 +889,19 @@
       "trump.png",
       "puzzle.png",
       "mizudeppo.png",
-      "frisbee.png"
+      "frisbee.png",
+      "hidokei.png",
+      "motor.png",
+      "sentakumono.png",
+      "hijou-mochidashi.png",
+      "tamaire.png",
+      "otoshidama.png",
+      "corsage.png",
+      "christmas-wreath.png",
+      "trophy.png",
+      "gold-medal.png",
+      "sotsugyo-album.png",
+      "hanataba.png"
     ],
     "usage": {
       "randoseru": "ランドセル",
@@ -1058,7 +1070,19 @@
       "trump": "トランプ",
       "puzzle": "パズル",
       "mizudeppo": "水鉄砲",
-      "frisbee": "フリスビー"
+      "frisbee": "フリスビー",
+      "hidokei": "日時計",
+      "motor": "モーター",
+      "sentakumono": "洗濯物",
+      "hijou-mochidashi": "非常持ち出し袋",
+      "tamaire": "玉入れ",
+      "otoshidama": "お年玉袋",
+      "corsage": "コサージュ",
+      "christmas-wreath": "クリスマスリース",
+      "trophy": "トロフィー",
+      "gold-medal": "金メダル",
+      "sotsugyo-album": "卒業アルバム",
+      "hanataba": "花束"
     }
   },
   "words": {
