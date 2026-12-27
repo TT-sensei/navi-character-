@@ -2923,7 +2923,19 @@
         "group-navian-fantasy-sakura.png",
         "group-navian-fantasy-training.png",
         "group-navian-fantasy-gate.png",
-        "group-navian-fantasy-victory.png"
+        "group-navian-fantasy-victory.png",
+        "group-navian-fantasy-boss-slime.png",
+        "group-navian-fantasy-boss-golem.png",
+        "group-navian-fantasy-boss-hornking.png",
+        "group-navian-fantasy-boss-dragon.png",
+        "group-navian-fantasy-newyear.png",
+        "group-navian-fantasy-balloon.png",
+        "group-navian-fantasy-bakery.png",
+        "group-navian-fantasy-teaparty.png",
+        "group-navian-fantasy-cave.png",
+        "group-navian-fantasy-undersea.png",
+        "group-navian-fantasy-lastevo.png",
+        "group-navian-fantasy-bosses.png"
       ],
       "usage": {
         "group-fantasy-town": "ファンタジーの町・出発",
@@ -2988,7 +3000,19 @@
         "group-navian-fantasy-sakura": "なかよし集合・桜の下で花冠づくり",
         "group-navian-fantasy-training": "なかよし集合・模擬バトル練習",
         "group-navian-fantasy-gate": "なかよし集合・町の門を守ろう",
-        "group-navian-fantasy-victory": "なかよし集合・勝利の歓声"
+        "group-navian-fantasy-victory": "なかよし集合・勝利の歓声",
+        "group-navian-fantasy-boss-slime": "なかよし集合・アクアスライム王とボスバトル",
+        "group-navian-fantasy-boss-golem": "なかよし集合・クリスタルゴーレムとボスバトル",
+        "group-navian-fantasy-boss-hornking": "なかよし集合・森のホーンキングとボスバトル",
+        "group-navian-fantasy-boss-dragon": "なかよし集合・アジュールスカイドラゴンとボスバトル",
+        "group-navian-fantasy-newyear": "なかよし集合・お正月",
+        "group-navian-fantasy-balloon": "なかよし集合・気球の旅",
+        "group-navian-fantasy-bakery": "なかよし集合・パン屋さんのお手伝い",
+        "group-navian-fantasy-teaparty": "なかよし集合・ボスとお茶会",
+        "group-navian-fantasy-cave": "なかよし集合・洞窟で宝探し",
+        "group-navian-fantasy-undersea": "なかよし集合・海底探検",
+        "group-navian-fantasy-lastevo": "なかよし集合・進化系の集合",
+        "group-navian-fantasy-bosses": "なかよし集合・ボスの集合"
       },
       "initial": {
         "basePath": "assets/fantasy/groups/initial",
