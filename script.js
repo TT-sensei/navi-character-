@@ -352,7 +352,7 @@ const base='assets/characters';
 const webBase='assets/web/characters';
 const webAssetPath=(id,type,name)=>`${webBase}/${id}/${type}/${name}.webp`;
 const originalAssetPath=(id,type,name)=>`${base}/${id}/${type}/${name}.png`;
-function renderCards(){if(mode==='monsters'||mode==='backgrounds'||mode==='items'||mode==='words'||mode==='toys'||mode==='history'){grid.innerHTML='';return;}const list=mode==='fantasy'?fantasyCharacters:characters;grid.innerHTML=list.map((c,i)=>{const image=mode==='fantasy'?`assets/web/fantasy/${c.standing}.webp`:webAssetPath(c.id,'fullbody',c.fullbody.includes('waving')?'waving':c.fullbody[0]);const detail=mode==='fantasy'?`${c.job} / 立ち絵・ATTACK・DAMAGE・SPECIAL`:`${c.fullbody.length}ポーズ / ${c.expressions.length}表情`;return`<article class="character-card ${selected?.id===c.id?'selected':''}" data-id="${c.id}"><button class="character-button" type="button"><img class="character-image" src="${image}" alt="${c.label}"><div class="character-info"><div class="character-index">${mode==='fantasy'?'FANTASY':'CHARACTER'} ${String(i+1).padStart(2,'0')}</div><h3>${c.label}</h3><p>${detail}</p></div></button></article>`}).join('');}
+function renderCards(){if(mode==='monsters'||mode==='backgrounds'||mode==='items'||mode==='words'||mode==='toys'||mode==='history'||mode==='science'){grid.innerHTML='';return;}const list=mode==='fantasy'?fantasyCharacters:characters;grid.innerHTML=list.map((c,i)=>{const image=mode==='fantasy'?`assets/web/fantasy/${c.standing}.webp`:webAssetPath(c.id,'fullbody',c.fullbody.includes('waving')?'waving':c.fullbody[0]);const detail=mode==='fantasy'?`${c.job} / 立ち絵・ATTACK・DAMAGE・SPECIAL`:`${c.fullbody.length}ポーズ / ${c.expressions.length}表情`;return`<article class="character-card ${selected?.id===c.id?'selected':''}" data-id="${c.id}"><button class="character-button" type="button"><img class="character-image" src="${image}" alt="${c.label}"><div class="character-info"><div class="character-index">${mode==='fantasy'?'FANTASY':'CHARACTER'} ${String(i+1).padStart(2,'0')}</div><h3>${c.label}</h3><p>${detail}</p></div></button></article>`}).join('');}
 function renderAssets(){if(!selected)return;const names=mode==='fantasy'?['立ち絵','ATTACK','DAMAGE','SPECIAL']:selected[tab].map(name=>name);assetGrid.innerHTML=names.map(name=>{const type=mode==='fantasy'?(name==='立ち絵'?'standing':name.toLowerCase()):tab;const fileBase=mode==='fantasy'&&type==='standing'?selected.standing:selected.base;const suffix=type==='standing'?'':`-${type}`;const webPath=mode==='fantasy'?(type==='standing'?`assets/web/fantasy/${fileBase}.webp`:`assets/web/fantasy/${type}/${fileBase}${suffix}.webp`):webAssetPath(selected.id,type,name);const originalPath=mode==='fantasy'?`assets/fantasy/${type==='standing'?'':`${type}/`}${fileBase}${suffix}.png`:originalAssetPath(selected.id,type,name);return`<button class="asset-item ${mode==='fantasy'?'fantasy-asset':''}" data-path="${webPath}" data-original="${originalPath}" data-label="${selected.label}・${name}"><img src="${webPath}" alt="${selected.label} ${name}"><span>${esc(name)}</span></button>`}).join('');count.textContent=`${names.length} files`;tabs.hidden=mode==='fantasy';}
 function renderItems(){if(!itemsGrid)return;const cats=['all','学用品','生活・安全','体育・外遊び','音楽','理科・算数','季節・行事','食べ物','乗り物・まち'];const catBox=document.querySelector('#itemCats');if(catBox){catBox.innerHTML=cats.map(c=>'<button class="chip'+((itemCat||'all')===c?' active':'')+'" data-item-cat="'+c+'" type="button">'+(c==='all'?'すべて':c)+'</button>').join('');}const list=schoolItems.filter(item=>!itemCat||itemCat==='all'||item.cat===itemCat);itemsCount.textContent=list.length===schoolItems.length?schoolItems.length+' files':list.length+' / '+schoolItems.length+' files';itemsGrid.innerHTML=list.map(item=>{const webPath=`assets/web/items/${item.id}.webp`;const originalPath=`assets/items/${item.id}.png`;return`<button class="item-card" data-path="${webPath}" data-original="${originalPath}" data-label="${item.label}"><img src="${webPath}" alt="${item.label}" loading="lazy"><span>${item.label}</span><small>${item.cat||'学用品'} / WebP・PNG</small></button>`;}).join('');}
 const wordItems=[
@@ -606,6 +606,244 @@ const toyItems=[
   {id:'gearmaru-hint',label:'ギアまる・ヒント',cat:'ギアまる'},
   {id:'gearmaru-encourage',label:'ギアまる・はげます',cat:'ギアまる'}
 ];
+const scienceItems=[
+  {id:'sci_a01',label:'豆電球',cat:'エネルギー'},
+  {id:'sci_a02',label:'乾電池',cat:'エネルギー'},
+  {id:'sci_a03',label:'棒磁石',cat:'エネルギー'},
+  {id:'sci_a04',label:'電磁石',cat:'エネルギー'},
+  {id:'sci_a05',label:'検流計',cat:'エネルギー'},
+  {id:'sci_a06',label:'虫眼鏡',cat:'エネルギー'},
+  {id:'sci_a07',label:'鏡',cat:'エネルギー'},
+  {id:'sci_a08',label:'振り子',cat:'エネルギー'},
+  {id:'sci_a09',label:'てこ',cat:'エネルギー'},
+  {id:'sci_a10',label:'光電池',cat:'エネルギー'},
+  {id:'sci_a11',label:'手回し発電機',cat:'エネルギー'},
+  {id:'sci_a12',label:'音叉',cat:'エネルギー'},
+  {id:'sci_a13',label:'ばねばかり',cat:'エネルギー'},
+  {id:'sci_a14',label:'ものさし',cat:'エネルギー'},
+  {id:'sci_a15',label:'巻尺',cat:'エネルギー'},
+  {id:'sci_a16',label:'ストップウォッチ',cat:'エネルギー'},
+  {id:'sci_a17',label:'スイッチ',cat:'エネルギー'},
+  {id:'sci_a18',label:'導線',cat:'エネルギー'},
+  {id:'sci_a19',label:'電流計',cat:'エネルギー'},
+  {id:'sci_a20',label:'電圧計',cat:'エネルギー'},
+  {id:'sci_a21',label:'電気回路',cat:'エネルギー'},
+  {id:'sci_a22',label:'直列つなぎ・並列つなぎ',cat:'エネルギー'},
+  {id:'sci_a23',label:'電流',cat:'エネルギー'},
+  {id:'sci_a24',label:'コイル',cat:'エネルギー'},
+  {id:'sci_a25',label:'モーター',cat:'エネルギー'},
+  {id:'sci_a26',label:'N極・S極',cat:'エネルギー'},
+  {id:'sci_a27',label:'磁石の極のはたらき',cat:'エネルギー'},
+  {id:'sci_a28',label:'磁力',cat:'エネルギー'},
+  {id:'sci_a29',label:'力',cat:'エネルギー'},
+  {id:'sci_a30',label:'ばねののび',cat:'エネルギー'},
+  {id:'sci_a31',label:'摩擦',cat:'エネルギー'},
+  {id:'sci_a32',label:'支点・力点・作用点',cat:'エネルギー'},
+  {id:'sci_a33',label:'光',cat:'エネルギー'},
+  {id:'sci_a34',label:'光の反射',cat:'エネルギー'},
+  {id:'sci_a35',label:'光の色',cat:'エネルギー'},
+  {id:'sci_a36',label:'光を集める',cat:'エネルギー'},
+  {id:'sci_a37',label:'影',cat:'エネルギー'},
+  {id:'sci_a38',label:'音',cat:'エネルギー'},
+  {id:'sci_a39',label:'振動',cat:'エネルギー'},
+  {id:'sci_a40',label:'音の大きさ',cat:'エネルギー'},
+  {id:'sci_a41',label:'音の高さ',cat:'エネルギー'},
+  {id:'sci_a42',label:'音の伝わり方',cat:'エネルギー'},
+  {id:'sci_a43',label:'発光ダイオード（LED）',cat:'エネルギー'},
+  {id:'sci_a44',label:'エネルギーの変換',cat:'エネルギー'},
+  {id:'sci_a45',label:'再生可能エネルギー',cat:'エネルギー'},
+  {id:'sci_b01',label:'メスシリンダー',cat:'粒子'},
+  {id:'sci_b02',label:'ビーカー',cat:'粒子'},
+  {id:'sci_b03',label:'試験管',cat:'粒子'},
+  {id:'sci_b04',label:'ろうと',cat:'粒子'},
+  {id:'sci_b05',label:'電子てんびん',cat:'粒子'},
+  {id:'sci_b06',label:'実験用ガスコンロ',cat:'粒子'},
+  {id:'sci_b07',label:'アルコール温度計',cat:'粒子'},
+  {id:'sci_b08',label:'リトマス紙',cat:'粒子'},
+  {id:'sci_b09',label:'石灰水',cat:'粒子'},
+  {id:'sci_b10',label:'気体検知管',cat:'粒子'},
+  {id:'sci_b11',label:'蒸発皿',cat:'粒子'},
+  {id:'sci_b12',label:'注射器',cat:'粒子'},
+  {id:'sci_b13',label:'計量カップ',cat:'粒子'},
+  {id:'sci_b14',label:'試験管立て',cat:'粒子'},
+  {id:'sci_b15',label:'アルコールランプ',cat:'粒子'},
+  {id:'sci_b16',label:'三脚',cat:'粒子'},
+  {id:'sci_b17',label:'金網',cat:'粒子'},
+  {id:'sci_b18',label:'ガラス棒',cat:'粒子'},
+  {id:'sci_b19',label:'水蒸気',cat:'粒子'},
+  {id:'sci_b20',label:'蒸発',cat:'粒子'},
+  {id:'sci_b21',label:'融解',cat:'粒子'},
+  {id:'sci_b22',label:'凝固',cat:'粒子'},
+  {id:'sci_b23',label:'固体・液体・気体',cat:'粒子'},
+  {id:'sci_b24',label:'状態変化',cat:'粒子'},
+  {id:'sci_b25',label:'沸騰',cat:'粒子'},
+  {id:'sci_b26',label:'水の蒸発と凝結',cat:'粒子'},
+  {id:'sci_b27',label:'溶解',cat:'粒子'},
+  {id:'sci_b28',label:'食塩',cat:'粒子'},
+  {id:'sci_b29',label:'砂糖',cat:'粒子'},
+  {id:'sci_b30',label:'水溶液',cat:'粒子'},
+  {id:'sci_b31',label:'鉄の性質',cat:'粒子'},
+  {id:'sci_b32',label:'金属',cat:'粒子'},
+  {id:'sci_b33',label:'ろ過',cat:'粒子'},
+  {id:'sci_b34',label:'蒸発させる',cat:'粒子'},
+  {id:'sci_b35',label:'飽和水溶液',cat:'粒子'},
+  {id:'sci_b36',label:'溶解度',cat:'粒子'},
+  {id:'sci_b37',label:'結晶',cat:'粒子'},
+  {id:'sci_b38',label:'溶ける量',cat:'粒子'},
+  {id:'sci_b39',label:'化学変化',cat:'粒子'},
+  {id:'sci_b40',label:'さび',cat:'粒子'},
+  {id:'sci_b41',label:'燃焼',cat:'粒子'},
+  {id:'sci_b42',label:'ろうの変化',cat:'粒子'},
+  {id:'sci_b43',label:'温度',cat:'粒子'},
+  {id:'sci_b44',label:'熱の伝わり方',cat:'粒子'},
+  {id:'sci_b45',label:'熱の伝わりやすさ',cat:'粒子'},
+  {id:'sci_b46',label:'対流',cat:'粒子'},
+  {id:'sci_b47',label:'熱による体積変化',cat:'粒子'},
+  {id:'sci_b48',label:'膨張',cat:'粒子'},
+  {id:'sci_b49',label:'収縮',cat:'粒子'},
+  {id:'sci_b50',label:'酸性雨',cat:'粒子'},
+  {id:'sci_c01',label:'顕微鏡',cat:'生命'},
+  {id:'sci_c02',label:'解剖顕微鏡',cat:'生命'},
+  {id:'sci_c03',label:'モンシロチョウ',cat:'生命'},
+  {id:'sci_c04',label:'ヒマワリ',cat:'生命'},
+  {id:'sci_c05',label:'アサガオ',cat:'生命'},
+  {id:'sci_c06',label:'メダカ',cat:'生命'},
+  {id:'sci_c07',label:'ツバメ',cat:'生命'},
+  {id:'sci_c08',label:'ヘチマ',cat:'生命'},
+  {id:'sci_c09',label:'心臓',cat:'生命'},
+  {id:'sci_c10',label:'肺',cat:'生命'},
+  {id:'sci_c11',label:'胃',cat:'生命'},
+  {id:'sci_c12',label:'気孔',cat:'生命'},
+  {id:'sci_c13',label:'ホウセンカ',cat:'生命'},
+  {id:'sci_c14',label:'サクラ',cat:'生命'},
+  {id:'sci_c15',label:'インゲンマメ',cat:'生命'},
+  {id:'sci_c16',label:'タンポポ',cat:'生命'},
+  {id:'sci_c17',label:'ジャガイモ',cat:'生命'},
+  {id:'sci_c18',label:'アブラナ',cat:'生命'},
+  {id:'sci_c19',label:'カブトムシ',cat:'生命'},
+  {id:'sci_c20',label:'トノサマバッタ',cat:'生命'},
+  {id:'sci_c21',label:'アゲハチョウ',cat:'生命'},
+  {id:'sci_c22',label:'カエル',cat:'生命'},
+  {id:'sci_c23',label:'ミジンコ',cat:'生命'},
+  {id:'sci_c24',label:'ほねと関節',cat:'生命'},
+  {id:'sci_c25',label:'筋肉',cat:'生命'},
+  {id:'sci_c26',label:'小腸・大腸',cat:'生命'},
+  {id:'sci_c27',label:'じん臓',cat:'生命'},
+  {id:'sci_c28',label:'だ液',cat:'生命'},
+  {id:'sci_c29',label:'胎児とへそのお',cat:'生命'},
+  {id:'sci_c30',label:'双眼実体顕微鏡',cat:'生命'},
+  {id:'sci_c31',label:'虫取り網',cat:'生命'},
+  {id:'sci_c32',label:'ピンセット',cat:'生命'},
+  {id:'sci_c33',label:'シャーレ',cat:'生命'},
+  {id:'sci_c34',label:'スライドガラス',cat:'生命'},
+  {id:'sci_c35',label:'カバーガラス',cat:'生命'},
+  {id:'sci_c36',label:'スポイト',cat:'生命'},
+  {id:'sci_c37',label:'解剖皿',cat:'生命'},
+  {id:'sci_c38',label:'根',cat:'生命'},
+  {id:'sci_c39',label:'茎',cat:'生命'},
+  {id:'sci_c40',label:'葉',cat:'生命'},
+  {id:'sci_c41',label:'花',cat:'生命'},
+  {id:'sci_c42',label:'花粉',cat:'生命'},
+  {id:'sci_c43',label:'種子',cat:'生命'},
+  {id:'sci_c44',label:'子葉',cat:'生命'},
+  {id:'sci_c45',label:'果実',cat:'生命'},
+  {id:'sci_c46',label:'光合成',cat:'生命'},
+  {id:'sci_c47',label:'蒸散',cat:'生命'},
+  {id:'sci_c48',label:'トンボ',cat:'生命'},
+  {id:'sci_c49',label:'テントウムシ',cat:'生命'},
+  {id:'sci_c50',label:'セミ',cat:'生命'},
+  {id:'sci_c51',label:'ミミズ',cat:'生命'},
+  {id:'sci_c52',label:'魚の体',cat:'生命'},
+  {id:'sci_c53',label:'鳥の体',cat:'生命'},
+  {id:'sci_c54',label:'ほ乳類の体',cat:'生命'},
+  {id:'sci_c55',label:'肝臓',cat:'生命'},
+  {id:'sci_c56',label:'脳',cat:'生命'},
+  {id:'sci_c57',label:'血液',cat:'生命'},
+  {id:'sci_c58',label:'さなぎ',cat:'生命'},
+  {id:'sci_c59',label:'おたまじゃくし',cat:'生命'},
+  {id:'sci_c60',label:'発芽',cat:'生命'},
+  {id:'sci_c61',label:'受粉',cat:'生命'},
+  {id:'sci_c62',label:'食物連鎖',cat:'生命'},
+  {id:'sci_c63',label:'分解者',cat:'生命'},
+  {id:'sci_c64',label:'呼吸',cat:'生命'},
+  {id:'sci_c65',label:'消化',cat:'生命'},
+  {id:'sci_c66',label:'血液の循環',cat:'生命'},
+  {id:'sci_c67',label:'水の通り道',cat:'生命'},
+  {id:'sci_c68',label:'食物網',cat:'生命'},
+  {id:'sci_c69',label:'生態系',cat:'生命'},
+  {id:'sci_c70',label:'外来種',cat:'生命'},
+  {id:'sci_c71',label:'生物多様性',cat:'生命'},
+  {id:'sci_c72',label:'環境保全',cat:'生命'},
+  {id:'sci_c73',label:'水質調査',cat:'生命'},
+  {id:'sci_d01',label:'方位磁針',cat:'地球'},
+  {id:'sci_d02',label:'星座早見',cat:'地球'},
+  {id:'sci_d03',label:'百葉箱',cat:'地球'},
+  {id:'sci_d04',label:'積乱雲',cat:'地球'},
+  {id:'sci_d05',label:'台風',cat:'地球'},
+  {id:'sci_d06',label:'地層',cat:'地球'},
+  {id:'sci_d07',label:'化石',cat:'地球'},
+  {id:'sci_d08',label:'火山',cat:'地球'},
+  {id:'sci_d09',label:'太陽',cat:'地球'},
+  {id:'sci_d10',label:'月の満ち欠け',cat:'地球'},
+  {id:'sci_d11',label:'オリオン座',cat:'地球'},
+  {id:'sci_d12',label:'流れる水のはたらき',cat:'地球'},
+  {id:'sci_d13',label:'ひなたとひかげ',cat:'地球'},
+  {id:'sci_d14',label:'雲の動きと天気',cat:'地球'},
+  {id:'sci_d15',label:'雨量ます',cat:'地球'},
+  {id:'sci_d16',label:'アメダス',cat:'地球'},
+  {id:'sci_d17',label:'露と結露',cat:'地球'},
+  {id:'sci_d18',label:'雨水のゆくえ',cat:'地球'},
+  {id:'sci_d19',label:'れき・砂・どろ',cat:'地球'},
+  {id:'sci_d20',label:'たい積岩',cat:'地球'},
+  {id:'sci_d21',label:'地震と断層',cat:'地球'},
+  {id:'sci_d22',label:'火山灰',cat:'地球'},
+  {id:'sci_d23',label:'かげの動き',cat:'地球'},
+  {id:'sci_d24',label:'遮光板',cat:'地球'},
+  {id:'sci_d25',label:'夏の大三角',cat:'地球'},
+  {id:'sci_d26',label:'北斗七星と北極星',cat:'地球'},
+  {id:'sci_d27',label:'地球',cat:'地球'},
+  {id:'sci_d28',label:'日食と月食',cat:'地球'},
+  {id:'sci_d29',label:'日時計',cat:'地球'},
+  {id:'sci_d30',label:'雨量計',cat:'地球'},
+  {id:'sci_d31',label:'風向計',cat:'地球'},
+  {id:'sci_d32',label:'風速計',cat:'地球'},
+  {id:'sci_d33',label:'天体望遠鏡',cat:'地球'},
+  {id:'sci_d34',label:'雲',cat:'地球'},
+  {id:'sci_d35',label:'巻雲',cat:'地球'},
+  {id:'sci_d36',label:'雲の量',cat:'地球'},
+  {id:'sci_d37',label:'風向',cat:'地球'},
+  {id:'sci_d38',label:'風',cat:'地球'},
+  {id:'sci_d39',label:'雨',cat:'地球'},
+  {id:'sci_d40',label:'雪',cat:'地球'},
+  {id:'sci_d41',label:'水の循環',cat:'地球'},
+  {id:'sci_d42',label:'川',cat:'地球'},
+  {id:'sci_d43',label:'川原の石',cat:'地球'},
+  {id:'sci_d44',label:'堆積',cat:'地球'},
+  {id:'sci_d45',label:'れき',cat:'地球'},
+  {id:'sci_d46',label:'砂',cat:'地球'},
+  {id:'sci_d47',label:'どろ',cat:'地球'},
+  {id:'sci_d48',label:'しま模様',cat:'地球'},
+  {id:'sci_d49',label:'火成岩',cat:'地球'},
+  {id:'sci_d50',label:'月',cat:'地球'},
+  {id:'sci_d51',label:'新月',cat:'地球'},
+  {id:'sci_d52',label:'満月',cat:'地球'},
+  {id:'sci_d53',label:'月と太陽の位置関係',cat:'地球'},
+  {id:'sci_d54',label:'星',cat:'地球'},
+  {id:'sci_d55',label:'星座',cat:'地球'},
+  {id:'sci_d56',label:'太陽系',cat:'地球'},
+  {id:'sci_d57',label:'温室効果',cat:'地球'},
+  {id:'sci_d58',label:'地球温暖化',cat:'地球'},
+  {id:'sci_d59',label:'洪水',cat:'地球'},
+  {id:'sci_d60',label:'土砂災害',cat:'地球'},
+  {id:'sci_d61',label:'津波',cat:'地球'},
+  {id:'sci_d62',label:'ハザードマップ',cat:'地球'},
+  {id:'sci_d63',label:'防災',cat:'地球'},
+  {id:'sci_d64',label:'日食',cat:'地球'},
+  {id:'sci_d65',label:'月食',cat:'地球'},
+  {id:'sci_d66',label:'オーロラ',cat:'地球'},
+  {id:'sci_d67',label:'人工衛星',cat:'地球'},
+  {id:'sci_d68',label:'流星',cat:'地球'}
+];
 const historyItems=[
   {id:'fig_basho',label:'松尾芭蕉',cat:'人物'},
   {id:'fig_chikamatsu',label:'近松門左衛門',cat:'人物'},
@@ -817,6 +1055,7 @@ const historyItems=[
   {id:'rel_yoshiie_war',label:'前九年・後三年の役',cat:'関連'},
   {id:'rel_zen_ikkyu',label:'禅と一休',cat:'関連'}
 ];
+function renderScience(){const scienceGrid=document.querySelector('#scienceGrid'),scienceCount=document.querySelector('#scienceCount');if(!scienceGrid)return;const cats=['all','エネルギー','粒子','生命','地球'];const catBox=document.querySelector('#scienceCats');if(catBox){catBox.innerHTML=cats.map(c=>'<button class="chip'+((scienceCat||'all')===c?' active':'')+'" data-science-cat="'+c+'" type="button">'+(c==='all'?'すべて':c)+'</button>').join('');}const list=scienceItems.filter(item=>!scienceCat||scienceCat==='all'||item.cat===scienceCat);scienceCount.textContent=list.length===scienceItems.length?scienceItems.length+' files（エネルギー45＋粒子50＋生命73＋地球68）':list.length+' / '+scienceItems.length+' files';scienceGrid.innerHTML=list.map(item=>{const webPath=`assets/web/science/${item.id}.webp`;const originalPath=`assets/science/${item.id}.png`;return`<button class="item-card" data-path="${webPath}" data-original="${originalPath}" data-label="${item.label}"><img src="${webPath}" alt="${item.label}" loading="lazy"><span>${item.label}</span><small>${item.cat} / WebP・PNG</small></button>`;}).join('');}
 function renderHistory(){const historyGrid=document.querySelector('#historyGrid'),historyCount=document.querySelector('#historyCount');if(!historyGrid)return;const cats=['all','人物','関連'];const catBox=document.querySelector('#historyCats');if(catBox){catBox.innerHTML=cats.map(c=>'<button class="chip'+((historyCat||'all')===c?' active':'')+'" data-history-cat="'+c+'" type="button">'+(c==='all'?'すべて':c)+'</button>').join('');}const list=historyItems.filter(item=>!historyCat||historyCat==='all'||item.cat===historyCat);historyCount.textContent=list.length===historyItems.length?historyItems.length+' files（人物73＋関連136）':list.length+' / '+historyItems.length+' files';historyGrid.innerHTML=list.map(item=>{const webPath=`assets/web/history/${item.id}.webp`;const originalPath=`assets/history/${item.id}.png`;return`<button class="item-card" data-path="${webPath}" data-original="${originalPath}" data-label="${item.label}"><img src="${webPath}" alt="${item.label}" loading="lazy"><span>${item.label}</span><small>${item.cat} / WebP・PNG</small></button>`;}).join('');}
 function renderWords(){if(!wordsGrid)return;const rows=['all','あ行','か行','さ行','た行','な行','は行','ま行','や行','ら行','わ行'];const rowBox=document.querySelector('#wordRows');if(rowBox){rowBox.innerHTML=rows.map(r=>'<button class="chip'+((wordRow||'all')===r?' active':'')+'" data-word-row="'+r+'" type="button">'+(r==='all'?'すべて':r)+'</button>').join('');}const list=wordItems.filter(item=>!wordRow||wordRow==='all'||kanaRowOf(item.label)===wordRow);wordsCount.textContent=list.length===wordItems.length?wordItems.length+' files':list.length+' / '+wordItems.length+' files';wordsGrid.innerHTML=list.map(item=>{const webPath=`assets/web/words/${item.id}.webp`;const originalPath=`assets/words/${item.id}.png`;return`<button class="item-card" data-path="${webPath}" data-original="${originalPath}" data-label="${item.label}"><img src="${webPath}" alt="${item.label}" loading="lazy"><span>${item.label}</span><small>ことば / WebP・PNG</small></button>`;}).join('');}
 function renderToys(){const toysGrid=document.querySelector('#toysGrid'),toysCount=document.querySelector('#toysCount');if(!toysGrid)return;const cats=['all','ぬいぐるみ','のりもの','うちゅう・メカ','ロボット','ブロック','ふしぎ','マスター','かいじゅう','ギアまる'];const catBox=document.querySelector('#toyCats');if(catBox){catBox.innerHTML=cats.map(c=>'<button class="chip'+((toyCat||'all')===c?' active':'')+'" data-toy-cat="'+c+'" type="button">'+(c==='all'?'すべて':c)+'</button>').join('');}const list=toyItems.filter(item=>!toyCat||toyCat==='all'||item.cat===toyCat);toysCount.textContent=list.length===toyItems.length?toyItems.length+' files（おもちゃ160＋ギアまる4）':list.length+' / '+toyItems.length+' files';toysGrid.innerHTML=list.map(item=>{const webPath=`assets/web/toys/${item.id}.webp`;const originalPath=`assets/toys/${item.id}.png`;return`<button class="item-card" data-path="${webPath}" data-original="${originalPath}" data-label="${item.label}"><img src="${webPath}" alt="${item.label}" loading="lazy"><span>${item.label}</span><small>${item.cat} / WebP・PNG</small></button>`;}).join('');}
@@ -895,9 +1134,10 @@ modeTabs.addEventListener('click',e=>{
   const isWords=mode==='words';
   const isToys=mode==='toys';
   const isHistory=mode==='history';
+  const isScience=mode==='science';
   document.querySelectorAll('.mode-tab').forEach(x=>x.classList.toggle('active',x===b));
   previewStage.hidden=!isFantasy;
-  grid.hidden=isMonsters||isBackgrounds||isItems||isWords||isToys||isHistory;
+  grid.hidden=isMonsters||isBackgrounds||isItems||isWords||isToys||isHistory||isScience;
   library.hidden=true;
   usage.hidden=true;
   groupLibrary.hidden=mode!=='standard';
@@ -907,6 +1147,7 @@ modeTabs.addEventListener('click',e=>{
   wordsLibrary.hidden=!isWords;
   document.querySelector('#toysLibrary').hidden=!isToys;
   document.querySelector('#historyLibrary').hidden=!isHistory;
+  document.querySelector('#scienceLibrary').hidden=!isScience;
   fantasyGroupLibrary.hidden=!isFantasy;
   if(isMonsters){
     monsterFilter='all';
@@ -921,6 +1162,7 @@ modeTabs.addEventListener('click',e=>{
   if(isWords)renderWords();
   if(isToys)renderToys();
   if(isHistory)renderHistory();
+  if(isScience)renderScience();
   const introHeading=document.querySelector('.intro-card h2');
   const introText=document.querySelector('.intro-card p:not(.section-label)');
   if(isMonsters){
@@ -1007,15 +1249,15 @@ document.querySelector('#sceneSearch')?.addEventListener('input',e=>{sceneState.
 initScenes();
 groupGrid.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});
 backgroundGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});document.querySelector('#fantasyBackgroundGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});
-itemsGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});wordsGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});document.querySelector('#toysGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});document.querySelector('#historyGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});document.querySelector('#factoryBackgroundGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});fantasyGroupGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});
+itemsGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});wordsGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});document.querySelector('#toysGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});document.querySelector('#historyGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});document.querySelector('#scienceGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});document.querySelector('#factoryBackgroundGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});fantasyGroupGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});
 const closeUsage=()=>{usage.hidden=true;document.body.style.overflow='';};document.querySelector('#usageClose')?.addEventListener('click',closeUsage);document.querySelector('#usageBackdrop')?.addEventListener('click',closeUsage);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!usage.hidden)closeUsage();});
 copyButton.addEventListener('click',async()=>{if(!usageCode.textContent)return;try{await navigator.clipboard.writeText(usageCode.textContent);copyStatus.textContent='コードをコピーしました。';}catch{copyStatus.textContent='コピーできませんでした。コードを選択してください。';}});
 renderCards();
 
 /* ===== 2026-11-21 redesign additions ===== */
-var monsterQuery='',itemCat='all',wordRow='all',toyCat='all',historyCat='all',monsterView='grid';
+var monsterQuery='',itemCat='all',wordRow='all',toyCat='all',historyCat='all',scienceCat='all',monsterView='grid';
 function kanaRowOf(label){let c=label.charAt(0);const code=c.charCodeAt(0);if(code>=0x30A1&&code<=0x30F6)c=String.fromCharCode(code-0x60);const rows={'あ行':'あいうえお','か行':'かきくけこがぎぐげご','さ行':'さしすせそざじずぜぞ','た行':'たちつてとだぢづでど','な行':'なにぬねの','は行':'はひふへほばびぶべぼぱぴぷぺぽ','ま行':'まみむめも','や行':'やゆよ','ら行':'らりるれろ','わ行':'わをん'};for(const r in rows){if(rows[r].indexOf(c)>=0)return r;}return 'わ行';}
-function fillCounts(){document.querySelectorAll('[data-tab-count]').forEach(el=>{const k=el.getAttribute('data-tab-count');const map={standard:characters.length+'人',backgrounds:String(dailyBackgrounds.length+fantasyBackgrounds.length+factoryBackgrounds.length),items:String(schoolItems.length),words:String(wordItems.length),toys:String(toyItems.length),history:String(historyItems.length),fantasy:fantasyCharacters.length+'人',monsters:String(fantasyMonsterSets.reduce((a,set)=>a+set.names.length,0))};if(map[k]!==undefined)el.textContent=map[k];});const set=function(k,v){const el=document.querySelector('[data-count="'+k+'"]');if(el)el.textContent=v;};set('characters',characters.length);set('monsters',fantasyMonsterSets.reduce((a,set)=>a+set.names.length,0));set('itemsWords',schoolItems.length+wordItems.length);set('backgrounds',dailyBackgrounds.length+fantasyBackgrounds.length+factoryBackgrounds.length);set('toys',toyItems.length-4);set('history',historyItems.length);if(typeof sceneItems!=='undefined'&&sceneItems.length)set('scenes',sceneItems.length+((typeof fantasySceneItems!=='undefined')?fantasySceneItems.length:0));}
+function fillCounts(){document.querySelectorAll('[data-tab-count]').forEach(el=>{const k=el.getAttribute('data-tab-count');const map={standard:characters.length+'人',backgrounds:String(dailyBackgrounds.length+fantasyBackgrounds.length+factoryBackgrounds.length),items:String(schoolItems.length),words:String(wordItems.length),toys:String(toyItems.length),history:String(historyItems.length),science:String(scienceItems.length),fantasy:fantasyCharacters.length+'人',monsters:String(fantasyMonsterSets.reduce((a,set)=>a+set.names.length,0))};if(map[k]!==undefined)el.textContent=map[k];});const set=function(k,v){const el=document.querySelector('[data-count="'+k+'"]');if(el)el.textContent=v;};set('characters',characters.length);set('monsters',fantasyMonsterSets.reduce((a,set)=>a+set.names.length,0));set('itemsWords',schoolItems.length+wordItems.length);set('backgrounds',dailyBackgrounds.length+fantasyBackgrounds.length+factoryBackgrounds.length);set('toys',toyItems.length-4);set('history',historyItems.length);set('science',scienceItems.length);if(typeof sceneItems!=='undefined'&&sceneItems.length)set('scenes',sceneItems.length+((typeof fantasySceneItems!=='undefined')?fantasySceneItems.length:0));}
 fillCounts();
 var cntTimer=setInterval(()=>{fillCounts();if(typeof sceneItems!=='undefined'&&sceneItems.length)clearInterval(cntTimer);},600);
 setTimeout(()=>clearInterval(cntTimer),9000);
@@ -1027,7 +1269,7 @@ syncQuickCats();
 document.querySelector('#itemCats')?.addEventListener('click',e=>{const b=e.target.closest('[data-item-cat]');if(!b)return;itemCat=b.getAttribute('data-item-cat');renderItems();});
 document.querySelector('#wordRows')?.addEventListener('click',e=>{const b=e.target.closest('[data-word-row]');if(!b)return;wordRow=b.getAttribute('data-word-row');renderWords();});
 document.querySelector('#toyCats')?.addEventListener('click',e=>{const b=e.target.closest('[data-toy-cat]');if(!b)return;toyCat=b.getAttribute('data-toy-cat');renderToys();});
-document.querySelector('#historyCats')?.addEventListener('click',e=>{const b=e.target.closest('[data-history-cat]');if(!b)return;historyCat=b.getAttribute('data-history-cat');renderHistory();});
+document.querySelector('#historyCats')?.addEventListener('click',e=>{const b=e.target.closest('[data-history-cat]');if(!b)return;historyCat=b.getAttribute('data-history-cat');renderHistory();});document.querySelector('#scienceCats')?.addEventListener('click',e=>{const b=e.target.closest('[data-science-cat]');if(!b)return;scienceCat=b.getAttribute('data-science-cat');renderScience();});
 /* monster search + chain view */
 function renderChains(){const box=document.querySelector('#monsterChains');if(!box)return;const zakoSet=fantasyMonsterSets.find(x=>x.id==='zako');const evoSet=fantasyMonsterSets.find(x=>x.id==='zakoEvolved');const lastSet=fantasyMonsterSets.find(x=>x.id==='zakoLastevo');const stage=function(set,name,tag){if(!set||set.names.indexOf(name)<0)return '<div class="monster-item chain-empty"></div>';const web='assets/web/fantasy/'+set.path+'/'+name+'.webp';const orig='assets/fantasy/'+set.path+'/'+name+'.png';const label=set.label+'｜'+monsterLabel(name);const attr=monsterAttrOfName(name);return '<button class="monster-item"'+monsterAttrStyle(attr)+' data-attr="'+attr+'" data-path="'+web+'" data-original="'+orig+'" data-label="'+label+'"><img src="'+web+'" alt="'+label+'" loading="lazy"><span>'+monsterLabel(name)+'</span><small>'+tag+'／グループ'+(monsterGroupAssignments[name.replace(/-evolved$/,'').replace(/-lastevo$/,'')]||1)+'</small>'+monsterAttrBadge(attr)+'</button>';};
 const rows=zakoSet.names.map(base=>({base:base,group:monsterGroupAssignments[base]||1})).filter(r=>monsterGroup==='all'||r.group===Number(monsterGroup)).filter(r=>monsterAttribute==='all'||monsterAttrOfName(r.base)===monsterAttribute).filter(r=>!monsterQuery||monsterLabel(r.base).indexOf(monsterQuery)>=0||monsterLabel(r.base+'-evolved').indexOf(monsterQuery)>=0||monsterLabel(r.base+'-lastevo').indexOf(monsterQuery)>=0);
@@ -1055,7 +1297,7 @@ fantasyMonsterSets.forEach(set=>{set.names.forEach(name=>{idx.push({kind:'モン
 schoolItems.forEach(it=>{idx.push({kind:'道具・学用品',label:it.label,sub:it.cat||'学用品',web:'assets/web/items/'+it.id+'.webp',original:'assets/items/'+it.id+'.png',id:it.id});});
 wordItems.forEach(it=>{idx.push({kind:'ことば',label:it.label,sub:'ことば',web:'assets/web/words/'+it.id+'.webp',original:'assets/words/'+it.id+'.png',id:it.id});});
 toyItems.forEach(it=>{idx.push({kind:'おもちゃ',label:it.label,sub:it.cat,web:'assets/web/toys/'+it.id+'.webp',original:'assets/toys/'+it.id+'.png',id:it.id});});
-historyItems.forEach(it=>{idx.push({kind:'歴史札',label:it.label,sub:it.cat,web:'assets/web/history/'+it.id+'.webp',original:'assets/history/'+it.id+'.png',id:it.id});});
+scienceItems.forEach(it=>{idx.push({kind:'理科',label:it.label,sub:it.cat,web:'assets/web/science/'+it.id+'.webp',original:'assets/science/'+it.id+'.png',id:it.id});});historyItems.forEach(it=>{idx.push({kind:'歴史札',label:it.label,sub:it.cat,web:'assets/web/history/'+it.id+'.webp',original:'assets/history/'+it.id+'.png',id:it.id});});
 dailyBackgrounds.forEach(it=>{idx.push({kind:'背景',label:it.label,sub:'日常背景',web:'assets/web/backgrounds/daily/'+it.id+'.webp',original:'assets/backgrounds/daily/'+it.id+'.png',wide:true,id:it.id});});
 fantasyBackgrounds.forEach(pair=>{idx.push({kind:'背景',label:pair[1],sub:'ファンタジー背景',web:'assets/web/fantasy/backgrounds/'+pair[0]+'.webp',original:'assets/fantasy/backgrounds/'+pair[0]+'.png',wide:true,id:pair[0]});});
 factoryBackgrounds.forEach(pair=>{idx.push({kind:'背景',label:pair[1],sub:'工場背景',web:'assets/web/backgrounds/factory/'+pair[0]+'.webp',original:'assets/backgrounds/factory/'+pair[0]+'.png',wide:true,id:pair[0]});});
