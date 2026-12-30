@@ -352,7 +352,7 @@ const base='assets/characters';
 const webBase='assets/web/characters';
 const webAssetPath=(id,type,name)=>`${webBase}/${id}/${type}/${name}.webp`;
 const originalAssetPath=(id,type,name)=>`${base}/${id}/${type}/${name}.png`;
-function renderCards(){if(mode==='monsters'||mode==='backgrounds'||mode==='items'||mode==='words'||mode==='toys'){grid.innerHTML='';return;}const list=mode==='fantasy'?fantasyCharacters:characters;grid.innerHTML=list.map((c,i)=>{const image=mode==='fantasy'?`assets/web/fantasy/${c.standing}.webp`:webAssetPath(c.id,'fullbody',c.fullbody.includes('waving')?'waving':c.fullbody[0]);const detail=mode==='fantasy'?`${c.job} / 立ち絵・ATTACK・DAMAGE・SPECIAL`:`${c.fullbody.length}ポーズ / ${c.expressions.length}表情`;return`<article class="character-card ${selected?.id===c.id?'selected':''}" data-id="${c.id}"><button class="character-button" type="button"><img class="character-image" src="${image}" alt="${c.label}"><div class="character-info"><div class="character-index">${mode==='fantasy'?'FANTASY':'CHARACTER'} ${String(i+1).padStart(2,'0')}</div><h3>${c.label}</h3><p>${detail}</p></div></button></article>`}).join('');}
+function renderCards(){if(mode==='monsters'||mode==='backgrounds'||mode==='items'||mode==='words'||mode==='toys'||mode==='history'){grid.innerHTML='';return;}const list=mode==='fantasy'?fantasyCharacters:characters;grid.innerHTML=list.map((c,i)=>{const image=mode==='fantasy'?`assets/web/fantasy/${c.standing}.webp`:webAssetPath(c.id,'fullbody',c.fullbody.includes('waving')?'waving':c.fullbody[0]);const detail=mode==='fantasy'?`${c.job} / 立ち絵・ATTACK・DAMAGE・SPECIAL`:`${c.fullbody.length}ポーズ / ${c.expressions.length}表情`;return`<article class="character-card ${selected?.id===c.id?'selected':''}" data-id="${c.id}"><button class="character-button" type="button"><img class="character-image" src="${image}" alt="${c.label}"><div class="character-info"><div class="character-index">${mode==='fantasy'?'FANTASY':'CHARACTER'} ${String(i+1).padStart(2,'0')}</div><h3>${c.label}</h3><p>${detail}</p></div></button></article>`}).join('');}
 function renderAssets(){if(!selected)return;const names=mode==='fantasy'?['立ち絵','ATTACK','DAMAGE','SPECIAL']:selected[tab].map(name=>name);assetGrid.innerHTML=names.map(name=>{const type=mode==='fantasy'?(name==='立ち絵'?'standing':name.toLowerCase()):tab;const fileBase=mode==='fantasy'&&type==='standing'?selected.standing:selected.base;const suffix=type==='standing'?'':`-${type}`;const webPath=mode==='fantasy'?(type==='standing'?`assets/web/fantasy/${fileBase}.webp`:`assets/web/fantasy/${type}/${fileBase}${suffix}.webp`):webAssetPath(selected.id,type,name);const originalPath=mode==='fantasy'?`assets/fantasy/${type==='standing'?'':`${type}/`}${fileBase}${suffix}.png`:originalAssetPath(selected.id,type,name);return`<button class="asset-item ${mode==='fantasy'?'fantasy-asset':''}" data-path="${webPath}" data-original="${originalPath}" data-label="${selected.label}・${name}"><img src="${webPath}" alt="${selected.label} ${name}"><span>${esc(name)}</span></button>`}).join('');count.textContent=`${names.length} files`;tabs.hidden=mode==='fantasy';}
 function renderItems(){if(!itemsGrid)return;const cats=['all','学用品','生活・安全','体育・外遊び','音楽','理科・算数','季節・行事','食べ物','乗り物・まち'];const catBox=document.querySelector('#itemCats');if(catBox){catBox.innerHTML=cats.map(c=>'<button class="chip'+((itemCat||'all')===c?' active':'')+'" data-item-cat="'+c+'" type="button">'+(c==='all'?'すべて':c)+'</button>').join('');}const list=schoolItems.filter(item=>!itemCat||itemCat==='all'||item.cat===itemCat);itemsCount.textContent=list.length===schoolItems.length?schoolItems.length+' files':list.length+' / '+schoolItems.length+' files';itemsGrid.innerHTML=list.map(item=>{const webPath=`assets/web/items/${item.id}.webp`;const originalPath=`assets/items/${item.id}.png`;return`<button class="item-card" data-path="${webPath}" data-original="${originalPath}" data-label="${item.label}"><img src="${webPath}" alt="${item.label}" loading="lazy"><span>${item.label}</span><small>${item.cat||'学用品'} / WebP・PNG</small></button>`;}).join('');}
 const wordItems=[
@@ -606,6 +606,218 @@ const toyItems=[
   {id:'gearmaru-hint',label:'ギアまる・ヒント',cat:'ギアまる'},
   {id:'gearmaru-encourage',label:'ギアまる・はげます',cat:'ギアまる'}
 ];
+const historyItems=[
+  {id:'fig_basho',label:'松尾芭蕉',cat:'人物'},
+  {id:'fig_chikamatsu',label:'近松門左衛門',cat:'人物'},
+  {id:'fig_fuhito',label:'藤原不比等',cat:'人物'},
+  {id:'fig_fukuzawa',label:'福沢諭吉',cat:'人物'},
+  {id:'fig_ganjin',label:'鑑真',cat:'人物'},
+  {id:'fig_genmei',label:'元明天皇',cat:'人物'},
+  {id:'fig_genpaku',label:'杉田玄白',cat:'人物'},
+  {id:'fig_gyoki',label:'行基',cat:'人物'},
+  {id:'fig_hideyoshi',label:'豊臣秀吉',cat:'人物'},
+  {id:'fig_himiko',label:'卑弥呼',cat:'人物'},
+  {id:'fig_hiroshige',label:'歌川広重',cat:'人物'},
+  {id:'fig_hokusai',label:'葛飾北斎',cat:'人物'},
+  {id:'fig_ichiyo',label:'樋口一葉',cat:'人物'},
+  {id:'fig_iemitsu',label:'徳川家光',cat:'人物'},
+  {id:'fig_ieyasu',label:'徳川家康',cat:'人物'},
+  {id:'fig_ikkyu',label:'一休宗純',cat:'人物'},
+  {id:'fig_imoko',label:'小野妹子',cat:'人物'},
+  {id:'fig_ino',label:'伊能忠敬',cat:'人物'},
+  {id:'fig_itagaki',label:'板垣退助',cat:'人物'},
+  {id:'fig_ito',label:'伊藤博文',cat:'人物'},
+  {id:'fig_kamatari',label:'中臣鎌足',cat:'人物'},
+  {id:'fig_kanmu',label:'桓武天皇',cat:'人物'},
+  {id:'fig_katsu',label:'勝海舟',cat:'人物'},
+  {id:'fig_kenshin',label:'上杉謙信',cat:'人物'},
+  {id:'fig_kido',label:'木戸孝允',cat:'人物'},
+  {id:'fig_kiyomori',label:'平清盛',cat:'人物'},
+  {id:'fig_komura',label:'小村寿太郎',cat:'人物'},
+  {id:'fig_kukai',label:'空海',cat:'人物'},
+  {id:'fig_masakado',label:'平将門',cat:'人物'},
+  {id:'fig_masako',label:'北条政子',cat:'人物'},
+  {id:'fig_masamune',label:'伊達政宗',cat:'人物'},
+  {id:'fig_meiji',label:'明治天皇',cat:'人物'},
+  {id:'fig_michinaga',label:'藤原道長',cat:'人物'},
+  {id:'fig_michizane',label:'菅原道真',cat:'人物'},
+  {id:'fig_mitsuhide',label:'明智光秀',cat:'人物'},
+  {id:'fig_murasaki',label:'紫式部',cat:'人物'},
+  {id:'fig_mutsu',label:'陸奥宗光',cat:'人物'},
+  {id:'fig_nakanooe',label:'中大兄皇子',cat:'人物'},
+  {id:'fig_nichiren',label:'日蓮',cat:'人物'},
+  {id:'fig_nintoku',label:'仁徳天皇',cat:'人物'},
+  {id:'fig_nobunaga',label:'織田信長',cat:'人物'},
+  {id:'fig_noguchi',label:'野口英世',cat:'人物'},
+  {id:'fig_norinaga',label:'本居宣長',cat:'人物'},
+  {id:'fig_okubo',label:'大久保利通',cat:'人物'},
+  {id:'fig_okuma',label:'大隈重信',cat:'人物'},
+  {id:'fig_perry',label:'ペリー',cat:'人物'},
+  {id:'fig_ryoma',label:'坂本龍馬',cat:'人物'},
+  {id:'fig_sadanobu',label:'松平定信',cat:'人物'},
+  {id:'fig_saigo',label:'西郷隆盛',cat:'人物'},
+  {id:'fig_seishonagon',label:'清少納言',cat:'人物'},
+  {id:'fig_sesshu',label:'雪舟',cat:'人物'},
+  {id:'fig_shibusawa',label:'渋沢栄一',cat:'人物'},
+  {id:'fig_shingen',label:'武田信玄',cat:'人物'},
+  {id:'fig_shinran',label:'親鸞',cat:'人物'},
+  {id:'fig_shomu',label:'聖武天皇',cat:'人物'},
+  {id:'fig_shotoku',label:'聖徳太子',cat:'人物'},
+  {id:'fig_soseki',label:'夏目漱石',cat:'人物'},
+  {id:'fig_takauji',label:'足利尊氏',cat:'人物'},
+  {id:'fig_tanuma',label:'田沼意次',cat:'人物'},
+  {id:'fig_tenmu',label:'天武天皇',cat:'人物'},
+  {id:'fig_togo',label:'東郷平八郎',cat:'人物'},
+  {id:'fig_tokimune',label:'北条時宗',cat:'人物'},
+  {id:'fig_unkei',label:'運慶',cat:'人物'},
+  {id:'fig_wakatakeru',label:'ワカタケル大王',cat:'人物'},
+  {id:'fig_xavier',label:'フランシスコ・ザビエル',cat:'人物'},
+  {id:'fig_yoritomo',label:'源頼朝',cat:'人物'},
+  {id:'fig_yoshiie',label:'源義家',cat:'人物'},
+  {id:'fig_yoshimasa',label:'足利義政',cat:'人物'},
+  {id:'fig_yoshimitsu',label:'足利義満',cat:'人物'},
+  {id:'fig_yoshimune',label:'徳川吉宗',cat:'人物'},
+  {id:'fig_yoshinobu',label:'徳川慶喜',cat:'人物'},
+  {id:'fig_yoshitsune',label:'源義経',cat:'人物'},
+  {id:'fig_zeami',label:'世阿弥',cat:'人物'},
+  {id:'rel_amanohashidate',label:'天橋立図',cat:'関連'},
+  {id:'rel_azuchijo',label:'安土城',cat:'関連'},
+  {id:'rel_benkei',label:'武蔵坊弁慶・一ノ谷',cat:'関連'},
+  {id:'rel_borui',label:'博多湾の防塁',cat:'関連'},
+  {id:'rel_bunmei',label:'文明開化',cat:'関連'},
+  {id:'rel_bushi_rise',label:'武士の成長',cat:'関連'},
+  {id:'rel_chosen',label:'朝鮮通信使',cat:'関連'},
+  {id:'rel_daibutsu',label:'奈良の大仏',cat:'関連'},
+  {id:'rel_daiichi_bank',label:'第一国立銀行・近代産業',cat:'関連'},
+  {id:'rel_daisenkofun',label:'大仙古墳（前方後円墳）',cat:'関連'},
+  {id:'rel_doken',label:'道鏡',cat:'関連'},
+  {id:'rel_dokyo',label:'銅鏡',cat:'関連'},
+  {id:'rel_edobakufu',label:'江戸幕府',cat:'関連'},
+  {id:'rel_fugaku',label:'富嶽三十六景',cat:'関連'},
+  {id:'rel_gakumon',label:'学問のすゝめ・慶應義塾',cat:'関連'},
+  {id:'rel_ganjinzo',label:'鑑真和上坐像',cat:'関連'},
+  {id:'rel_genji',label:'源氏物語',cat:'関連'},
+  {id:'rel_genko',label:'元寇（文永・弘安の役）',cat:'関連'},
+  {id:'rel_genpei',label:'源平合戦・壇ノ浦の戦い',cat:'関連'},
+  {id:'rel_ginkaku',label:'銀閣・東山文化（書院造）',cat:'関連'},
+  {id:'rel_gishiwajinden',label:'魏志倭人伝',cat:'関連'},
+  {id:'rel_gokajo',label:'五箇条の御誓文',cat:'関連'},
+  {id:'rel_gokenin',label:'御恩と奉公（御家人）',cat:'関連'},
+  {id:'rel_goningumi',label:'五人組',cat:'関連'},
+  {id:'rel_haihan',label:'廃藩置県',cat:'関連'},
+  {id:'rel_haiku',label:'俳諧・俳句',cat:'関連'},
+  {id:'rel_hakusukinoe',label:'白村江の戦い',cat:'関連'},
+  {id:'rel_haniwa',label:'埴輪',cat:'関連'},
+  {id:'rel_hashi',label:'橋',cat:'関連'},
+  {id:'rel_heiankyo',label:'平安京',cat:'関連'},
+  {id:'rel_heiankyutei',label:'平安時代の貴族・宮廷',cat:'関連'},
+  {id:'rel_heijokyo',label:'平城京',cat:'関連'},
+  {id:'rel_honnoji',label:'本能寺の変',cat:'関連'},
+  {id:'rel_horyuji',label:'法隆寺',cat:'関連'},
+  {id:'rel_inozu',label:'伊能図',cat:'関連'},
+  {id:'rel_itsukushima',label:'厳島神社・日宋貿易',cat:'関連'},
+  {id:'rel_iwakura',label:'岩倉使節団',cat:'関連'},
+  {id:'rel_jinshin',label:'壬申の乱',cat:'関連'},
+  {id:'rel_jodoshinshu',label:'浄土真宗（浄土思想）',cat:'関連'},
+  {id:'rel_jokyu',label:'承久の乱',cat:'関連'},
+  {id:'rel_joruri',label:'人形浄瑠璃・歌舞伎',cat:'関連'},
+  {id:'rel_junihitoe',label:'十二単（平安の装束）',cat:'関連'},
+  {id:'rel_kabunakama',label:'株仲間・商業政策',cat:'関連'},
+  {id:'rel_kaikoku',label:'開国・浦賀来航',cat:'関連'},
+  {id:'rel_kairitsu',label:'仏教の戒律',cat:'関連'},
+  {id:'rel_kaitai',label:'解体新書',cat:'関連'},
+  {id:'rel_kamakurabakufu',label:'鎌倉幕府',cat:'関連'},
+  {id:'rel_kamatari',label:'乙巳の変・藤原姓',cat:'関連'},
+  {id:'rel_kameyama',label:'亀山社中・海援隊',cat:'関連'},
+  {id:'rel_kanamoji',label:'かな文字',cat:'関連'},
+  {id:'rel_kango',label:'勘合貿易（勘合）',cat:'関連'},
+  {id:'rel_kani12',label:'冠位十二階',cat:'関連'},
+  {id:'rel_kansei',label:'寛政の改革',cat:'関連'},
+  {id:'rel_katanagari',label:'刀狩',cat:'関連'},
+  {id:'rel_kawanakajima',label:'川中島の戦い',cat:'関連'},
+  {id:'rel_kenchi',label:'太閤検地',cat:'関連'},
+  {id:'rel_kenpo17',label:'十七条の憲法',cat:'関連'},
+  {id:'rel_kentoshi',label:'遣唐使（と停止）',cat:'関連'},
+  {id:'rel_kenzuishi',label:'遣隋使',cat:'関連'},
+  {id:'rel_kindai_bungaku',label:'近代文学',cat:'関連'},
+  {id:'rel_kinin',label:'金印・邪馬台国',cat:'関連'},
+  {id:'rel_kinkaku',label:'金閣',cat:'関連'},
+  {id:'rel_kitayama',label:'北山文化',cat:'関連'},
+  {id:'rel_kochikomin',label:'公地公民',cat:'関連'},
+  {id:'rel_kojiki',label:'古事記',cat:'関連'},
+  {id:'rel_kokkai',label:'国会開設・帝国議会',cat:'関連'},
+  {id:'rel_kokubunji',label:'国分寺・国分尼寺',cat:'関連'},
+  {id:'rel_kokugaku',label:'国学・古事記伝',cat:'関連'},
+  {id:'rel_kongorikishi',label:'金剛力士像・東大寺南大門',cat:'関連'},
+  {id:'rel_konoyoba',label:'この世をば',cat:'関連'},
+  {id:'rel_koyasan',label:'高野山',cat:'関連'},
+  {id:'rel_kurofune',label:'黒船',cat:'関連'},
+  {id:'rel_kyoho',label:'享保の改革',cat:'関連'},
+  {id:'rel_magatama',label:'勾玉',cat:'関連'},
+  {id:'rel_makura',label:'枕草子',cat:'関連'},
+  {id:'rel_meijiishin',label:'明治維新',cat:'関連'},
+  {id:'rel_meijikenpo',label:'大日本帝国憲法',cat:'関連'},
+  {id:'rel_meyasubako',label:'目安箱',cat:'関連'},
+  {id:'rel_minken',label:'自由民権運動',cat:'関連'},
+  {id:'rel_mokoemaki',label:'蒙古襲来絵詞',cat:'関連'},
+  {id:'rel_muketsu',label:'江戸城無血開城・咸臨丸',cat:'関連'},
+  {id:'rel_murasakinikki',label:'紫式部日記',cat:'関連'},
+  {id:'rel_muromachibakufu',label:'室町幕府',cat:'関連'},
+  {id:'rel_nagashino',label:'長篠の戦い',cat:'関連'},
+  {id:'rel_naikaku',label:'内閣制度・初代総理',cat:'関連'},
+  {id:'rel_nanban',label:'南蛮貿易・キリスト教',cat:'関連'},
+  {id:'rel_nichimin',label:'日明貿易',cat:'関連'},
+  {id:'rel_nichirenshu',label:'日蓮宗・法華経',cat:'関連'},
+  {id:'rel_nichiro',label:'日露戦争・日本海海戦',cat:'関連'},
+  {id:'rel_noh',label:'能・風姿花伝',cat:'関連'},
+  {id:'rel_okashi',label:'をかし（国風の美意識）',cat:'関連'},
+  {id:'rel_okunohosomichi',label:'奥の細道',cat:'関連'},
+  {id:'rel_onin',label:'応仁の乱',cat:'関連'},
+  {id:'rel_osakajo',label:'大阪城',cat:'関連'},
+  {id:'rel_osakanojin',label:'大坂の陣',cat:'関連'},
+  {id:'rel_portsmouth',label:'ポーツマス条約',cat:'関連'},
+  {id:'rel_rakuichi',label:'楽市・楽座',cat:'関連'},
+  {id:'rel_rangaku',label:'蘭学',cat:'関連'},
+  {id:'rel_ryotaku',label:'前野良沢との翻訳',cat:'関連'},
+  {id:'rel_saccho',label:'薩長同盟',cat:'関連'},
+  {id:'rel_saikingaku',label:'細菌学・黄熱病研究',cat:'関連'},
+  {id:'rel_sakoku',label:'鎖国政策',cat:'関連'},
+  {id:'rel_samuraidokoro',label:'侍所',cat:'関連'},
+  {id:'rel_sankin',label:'参勤交代',cat:'関連'},
+  {id:'rel_sansuiga',label:'山水画',cat:'関連'},
+  {id:'rel_seinan',label:'西南戦争',cat:'関連'},
+  {id:'rel_sekigahara',label:'関ヶ原の戦い',cat:'関連'},
+  {id:'rel_sekkan',label:'摂関政治',cat:'関連'},
+  {id:'rel_sendai',label:'仙台',cat:'関連'},
+  {id:'rel_shindenzukuri',label:'寝殿造',cat:'関連'},
+  {id:'rel_shingentsutsumi',label:'信玄堤',cat:'関連'},
+  {id:'rel_shokusan',label:'殖産興業・富岡製糸場',cat:'関連'},
+  {id:'rel_shosoin',label:'正倉院',cat:'関連'},
+  {id:'rel_shugojito',label:'守護と地頭',cat:'関連'},
+  {id:'rel_sokuryo',label:'測量器具',cat:'関連'},
+  {id:'rel_suibokuga',label:'水墨画',cat:'関連'},
+  {id:'rel_tabigasa',label:'旅笠・江戸の旅',cat:'関連'},
+  {id:'rel_tahel',label:'本草の本',cat:'関連'},
+  {id:'rel_taihoritsuryo',label:'大宝律令',cat:'関連'},
+  {id:'rel_taika',label:'大化の改新',cat:'関連'},
+  {id:'rel_taisei',label:'大政奉還',cat:'関連'},
+  {id:'rel_tameike',label:'ため池',cat:'関連'},
+  {id:'rel_tekken',label:'稲荷山古墳・鉄剣',cat:'関連'},
+  {id:'rel_tenman',label:'太宰府天満宮・天神信仰',cat:'関連'},
+  {id:'rel_teppo',label:'鉄砲伝来',cat:'関連'},
+  {id:'rel_todaiji',label:'東大寺',cat:'関連'},
+  {id:'rel_tokaido53',label:'東海道五十三次',cat:'関連'},
+  {id:'rel_tonofune',label:'遣唐使船',cat:'関連'},
+  {id:'rel_toshodaiji',label:'唐招提寺',cat:'関連'},
+  {id:'rel_toshogu',label:'日光東照宮',cat:'関連'},
+  {id:'rel_treaty_rev',label:'条約改正・不平等条約',cat:'関連'},
+  {id:'rel_ukiyoe',label:'浮世絵',cat:'関連'},
+  {id:'rel_wadokaichin',label:'和同開珎',cat:'関連'},
+  {id:'rel_washin',label:'日米和親条約',cat:'関連'},
+  {id:'rel_yoshiie_war',label:'前九年・後三年の役',cat:'関連'},
+  {id:'rel_zen_ikkyu',label:'禅と一休',cat:'関連'}
+];
+function renderHistory(){const historyGrid=document.querySelector('#historyGrid'),historyCount=document.querySelector('#historyCount');if(!historyGrid)return;const cats=['all','人物','関連'];const catBox=document.querySelector('#historyCats');if(catBox){catBox.innerHTML=cats.map(c=>'<button class="chip'+((historyCat||'all')===c?' active':'')+'" data-history-cat="'+c+'" type="button">'+(c==='all'?'すべて':c)+'</button>').join('');}const list=historyItems.filter(item=>!historyCat||historyCat==='all'||item.cat===historyCat);historyCount.textContent=list.length===historyItems.length?historyItems.length+' files（人物73＋関連136）':list.length+' / '+historyItems.length+' files';historyGrid.innerHTML=list.map(item=>{const webPath=`assets/web/history/${item.id}.webp`;const originalPath=`assets/history/${item.id}.png`;return`<button class="item-card" data-path="${webPath}" data-original="${originalPath}" data-label="${item.label}"><img src="${webPath}" alt="${item.label}" loading="lazy"><span>${item.label}</span><small>${item.cat} / WebP・PNG</small></button>`;}).join('');}
 function renderWords(){if(!wordsGrid)return;const rows=['all','あ行','か行','さ行','た行','な行','は行','ま行','や行','ら行','わ行'];const rowBox=document.querySelector('#wordRows');if(rowBox){rowBox.innerHTML=rows.map(r=>'<button class="chip'+((wordRow||'all')===r?' active':'')+'" data-word-row="'+r+'" type="button">'+(r==='all'?'すべて':r)+'</button>').join('');}const list=wordItems.filter(item=>!wordRow||wordRow==='all'||kanaRowOf(item.label)===wordRow);wordsCount.textContent=list.length===wordItems.length?wordItems.length+' files':list.length+' / '+wordItems.length+' files';wordsGrid.innerHTML=list.map(item=>{const webPath=`assets/web/words/${item.id}.webp`;const originalPath=`assets/words/${item.id}.png`;return`<button class="item-card" data-path="${webPath}" data-original="${originalPath}" data-label="${item.label}"><img src="${webPath}" alt="${item.label}" loading="lazy"><span>${item.label}</span><small>ことば / WebP・PNG</small></button>`;}).join('');}
 function renderToys(){const toysGrid=document.querySelector('#toysGrid'),toysCount=document.querySelector('#toysCount');if(!toysGrid)return;const cats=['all','ぬいぐるみ','のりもの','うちゅう・メカ','ロボット','ブロック','ふしぎ','マスター','かいじゅう','ギアまる'];const catBox=document.querySelector('#toyCats');if(catBox){catBox.innerHTML=cats.map(c=>'<button class="chip'+((toyCat||'all')===c?' active':'')+'" data-toy-cat="'+c+'" type="button">'+(c==='all'?'すべて':c)+'</button>').join('');}const list=toyItems.filter(item=>!toyCat||toyCat==='all'||item.cat===toyCat);toysCount.textContent=list.length===toyItems.length?toyItems.length+' files（おもちゃ160＋ギアまる4）':list.length+' / '+toyItems.length+' files';toysGrid.innerHTML=list.map(item=>{const webPath=`assets/web/toys/${item.id}.webp`;const originalPath=`assets/toys/${item.id}.png`;return`<button class="item-card" data-path="${webPath}" data-original="${originalPath}" data-label="${item.label}"><img src="${webPath}" alt="${item.label}" loading="lazy"><span>${item.label}</span><small>${item.cat} / WebP・PNG</small></button>`;}).join('');}
 function renderBackgrounds(){if(!backgroundGrid)return;backgroundCount.textContent=`${dailyBackgrounds.length} files`;backgroundGrid.innerHTML=dailyBackgrounds.map(item=>{const webPath=`assets/web/backgrounds/daily/${item.id}.webp`;const originalPath=`assets/backgrounds/daily/${item.id}.png`;return`<button class="background-item" data-path="${webPath}" data-original="${originalPath}" data-label="${item.label}"><img src="${webPath}" alt="${item.label}"><span>${item.label}</span><small>日常背景 / 16:9 / WebP・PNG</small></button>`}).join('');const fantasyBgGrid=document.querySelector('#fantasyBackgroundGrid');if(fantasyBgGrid){fantasyBgGrid.innerHTML=fantasyBackgrounds.map(([id,label])=>{const webPath=`assets/web/fantasy/backgrounds/${id}.webp`;const originalPath=`assets/fantasy/backgrounds/${id}.png`;return`<button class="background-item" data-path="${webPath}" data-original="${originalPath}" data-label="${label}"><img src="${webPath}" alt="${label}"><span>${label}</span><small>ファンタジー背景 / 16:9 / WebP・PNG</small></button>`}).join('');}const factoryBgGrid=document.querySelector('#factoryBackgroundGrid');if(factoryBgGrid){factoryBgGrid.innerHTML=factoryBackgrounds.map(([id,label])=>{const webPath=`assets/web/backgrounds/factory/${id}.webp`;const originalPath=`assets/backgrounds/factory/${id}.png`;return`<button class="background-item" data-path="${webPath}" data-original="${originalPath}" data-label="${label}"><img src="${webPath}" alt="${label}"><span>${label}</span><small>工場背景 / 2:1 / WebP・PNG</small></button>`}).join('');}backgroundCount.textContent=`${dailyBackgrounds.length+fantasyBackgrounds.length+factoryBackgrounds.length} files`;}
@@ -682,9 +894,10 @@ modeTabs.addEventListener('click',e=>{
   const isItems=mode==='items';
   const isWords=mode==='words';
   const isToys=mode==='toys';
+  const isHistory=mode==='history';
   document.querySelectorAll('.mode-tab').forEach(x=>x.classList.toggle('active',x===b));
   previewStage.hidden=!isFantasy;
-  grid.hidden=isMonsters||isBackgrounds||isItems||isWords||isToys;
+  grid.hidden=isMonsters||isBackgrounds||isItems||isWords||isToys||isHistory;
   library.hidden=true;
   usage.hidden=true;
   groupLibrary.hidden=mode!=='standard';
@@ -693,6 +906,7 @@ modeTabs.addEventListener('click',e=>{
   itemsLibrary.hidden=!isItems;
   wordsLibrary.hidden=!isWords;
   document.querySelector('#toysLibrary').hidden=!isToys;
+  document.querySelector('#historyLibrary').hidden=!isHistory;
   fantasyGroupLibrary.hidden=!isFantasy;
   if(isMonsters){
     monsterFilter='all';
@@ -706,6 +920,7 @@ modeTabs.addEventListener('click',e=>{
   if(isItems)renderItems();
   if(isWords)renderWords();
   if(isToys)renderToys();
+  if(isHistory)renderHistory();
   const introHeading=document.querySelector('.intro-card h2');
   const introText=document.querySelector('.intro-card p:not(.section-label)');
   if(isMonsters){
@@ -792,15 +1007,15 @@ document.querySelector('#sceneSearch')?.addEventListener('input',e=>{sceneState.
 initScenes();
 groupGrid.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});
 backgroundGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});document.querySelector('#fantasyBackgroundGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});
-itemsGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});wordsGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});document.querySelector('#toysGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});document.querySelector('#factoryBackgroundGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});fantasyGroupGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});
+itemsGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});wordsGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});document.querySelector('#toysGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});document.querySelector('#historyGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});document.querySelector('#factoryBackgroundGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});fantasyGroupGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)selectAsset(b.dataset.path,b.dataset.label,b.dataset.original);});
 const closeUsage=()=>{usage.hidden=true;document.body.style.overflow='';};document.querySelector('#usageClose')?.addEventListener('click',closeUsage);document.querySelector('#usageBackdrop')?.addEventListener('click',closeUsage);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!usage.hidden)closeUsage();});
 copyButton.addEventListener('click',async()=>{if(!usageCode.textContent)return;try{await navigator.clipboard.writeText(usageCode.textContent);copyStatus.textContent='コードをコピーしました。';}catch{copyStatus.textContent='コピーできませんでした。コードを選択してください。';}});
 renderCards();
 
 /* ===== 2026-11-21 redesign additions ===== */
-var monsterQuery='',itemCat='all',wordRow='all',toyCat='all',monsterView='grid';
+var monsterQuery='',itemCat='all',wordRow='all',toyCat='all',historyCat='all',monsterView='grid';
 function kanaRowOf(label){let c=label.charAt(0);const code=c.charCodeAt(0);if(code>=0x30A1&&code<=0x30F6)c=String.fromCharCode(code-0x60);const rows={'あ行':'あいうえお','か行':'かきくけこがぎぐげご','さ行':'さしすせそざじずぜぞ','た行':'たちつてとだぢづでど','な行':'なにぬねの','は行':'はひふへほばびぶべぼぱぴぷぺぽ','ま行':'まみむめも','や行':'やゆよ','ら行':'らりるれろ','わ行':'わをん'};for(const r in rows){if(rows[r].indexOf(c)>=0)return r;}return 'わ行';}
-function fillCounts(){document.querySelectorAll('[data-tab-count]').forEach(el=>{const k=el.getAttribute('data-tab-count');const map={standard:characters.length+'人',backgrounds:String(dailyBackgrounds.length+fantasyBackgrounds.length+factoryBackgrounds.length),items:String(schoolItems.length),words:String(wordItems.length),toys:String(toyItems.length),fantasy:fantasyCharacters.length+'人',monsters:String(fantasyMonsterSets.reduce((a,set)=>a+set.names.length,0))};if(map[k]!==undefined)el.textContent=map[k];});const set=function(k,v){const el=document.querySelector('[data-count="'+k+'"]');if(el)el.textContent=v;};set('characters',characters.length);set('monsters',fantasyMonsterSets.reduce((a,set)=>a+set.names.length,0));set('itemsWords',schoolItems.length+wordItems.length);set('backgrounds',dailyBackgrounds.length+fantasyBackgrounds.length+factoryBackgrounds.length);set('toys',toyItems.length-4);if(typeof sceneItems!=='undefined'&&sceneItems.length)set('scenes',sceneItems.length+((typeof fantasySceneItems!=='undefined')?fantasySceneItems.length:0));}
+function fillCounts(){document.querySelectorAll('[data-tab-count]').forEach(el=>{const k=el.getAttribute('data-tab-count');const map={standard:characters.length+'人',backgrounds:String(dailyBackgrounds.length+fantasyBackgrounds.length+factoryBackgrounds.length),items:String(schoolItems.length),words:String(wordItems.length),toys:String(toyItems.length),history:String(historyItems.length),fantasy:fantasyCharacters.length+'人',monsters:String(fantasyMonsterSets.reduce((a,set)=>a+set.names.length,0))};if(map[k]!==undefined)el.textContent=map[k];});const set=function(k,v){const el=document.querySelector('[data-count="'+k+'"]');if(el)el.textContent=v;};set('characters',characters.length);set('monsters',fantasyMonsterSets.reduce((a,set)=>a+set.names.length,0));set('itemsWords',schoolItems.length+wordItems.length);set('backgrounds',dailyBackgrounds.length+fantasyBackgrounds.length+factoryBackgrounds.length);set('toys',toyItems.length-4);set('history',historyItems.length);if(typeof sceneItems!=='undefined'&&sceneItems.length)set('scenes',sceneItems.length+((typeof fantasySceneItems!=='undefined')?fantasySceneItems.length:0));}
 fillCounts();
 var cntTimer=setInterval(()=>{fillCounts();if(typeof sceneItems!=='undefined'&&sceneItems.length)clearInterval(cntTimer);},600);
 setTimeout(()=>clearInterval(cntTimer),9000);
@@ -812,6 +1027,7 @@ syncQuickCats();
 document.querySelector('#itemCats')?.addEventListener('click',e=>{const b=e.target.closest('[data-item-cat]');if(!b)return;itemCat=b.getAttribute('data-item-cat');renderItems();});
 document.querySelector('#wordRows')?.addEventListener('click',e=>{const b=e.target.closest('[data-word-row]');if(!b)return;wordRow=b.getAttribute('data-word-row');renderWords();});
 document.querySelector('#toyCats')?.addEventListener('click',e=>{const b=e.target.closest('[data-toy-cat]');if(!b)return;toyCat=b.getAttribute('data-toy-cat');renderToys();});
+document.querySelector('#historyCats')?.addEventListener('click',e=>{const b=e.target.closest('[data-history-cat]');if(!b)return;historyCat=b.getAttribute('data-history-cat');renderHistory();});
 /* monster search + chain view */
 function renderChains(){const box=document.querySelector('#monsterChains');if(!box)return;const zakoSet=fantasyMonsterSets.find(x=>x.id==='zako');const evoSet=fantasyMonsterSets.find(x=>x.id==='zakoEvolved');const lastSet=fantasyMonsterSets.find(x=>x.id==='zakoLastevo');const stage=function(set,name,tag){if(!set||set.names.indexOf(name)<0)return '<div class="monster-item chain-empty"></div>';const web='assets/web/fantasy/'+set.path+'/'+name+'.webp';const orig='assets/fantasy/'+set.path+'/'+name+'.png';const label=set.label+'｜'+monsterLabel(name);const attr=monsterAttrOfName(name);return '<button class="monster-item"'+monsterAttrStyle(attr)+' data-attr="'+attr+'" data-path="'+web+'" data-original="'+orig+'" data-label="'+label+'"><img src="'+web+'" alt="'+label+'" loading="lazy"><span>'+monsterLabel(name)+'</span><small>'+tag+'／グループ'+(monsterGroupAssignments[name.replace(/-evolved$/,'').replace(/-lastevo$/,'')]||1)+'</small>'+monsterAttrBadge(attr)+'</button>';};
 const rows=zakoSet.names.map(base=>({base:base,group:monsterGroupAssignments[base]||1})).filter(r=>monsterGroup==='all'||r.group===Number(monsterGroup)).filter(r=>monsterAttribute==='all'||monsterAttrOfName(r.base)===monsterAttribute).filter(r=>!monsterQuery||monsterLabel(r.base).indexOf(monsterQuery)>=0||monsterLabel(r.base+'-evolved').indexOf(monsterQuery)>=0||monsterLabel(r.base+'-lastevo').indexOf(monsterQuery)>=0);
@@ -839,6 +1055,7 @@ fantasyMonsterSets.forEach(set=>{set.names.forEach(name=>{idx.push({kind:'モン
 schoolItems.forEach(it=>{idx.push({kind:'道具・学用品',label:it.label,sub:it.cat||'学用品',web:'assets/web/items/'+it.id+'.webp',original:'assets/items/'+it.id+'.png',id:it.id});});
 wordItems.forEach(it=>{idx.push({kind:'ことば',label:it.label,sub:'ことば',web:'assets/web/words/'+it.id+'.webp',original:'assets/words/'+it.id+'.png',id:it.id});});
 toyItems.forEach(it=>{idx.push({kind:'おもちゃ',label:it.label,sub:it.cat,web:'assets/web/toys/'+it.id+'.webp',original:'assets/toys/'+it.id+'.png',id:it.id});});
+historyItems.forEach(it=>{idx.push({kind:'歴史札',label:it.label,sub:it.cat,web:'assets/web/history/'+it.id+'.webp',original:'assets/history/'+it.id+'.png',id:it.id});});
 dailyBackgrounds.forEach(it=>{idx.push({kind:'背景',label:it.label,sub:'日常背景',web:'assets/web/backgrounds/daily/'+it.id+'.webp',original:'assets/backgrounds/daily/'+it.id+'.png',wide:true,id:it.id});});
 fantasyBackgrounds.forEach(pair=>{idx.push({kind:'背景',label:pair[1],sub:'ファンタジー背景',web:'assets/web/fantasy/backgrounds/'+pair[0]+'.webp',original:'assets/fantasy/backgrounds/'+pair[0]+'.png',wide:true,id:pair[0]});});
 factoryBackgrounds.forEach(pair=>{idx.push({kind:'背景',label:pair[1],sub:'工場背景',web:'assets/web/backgrounds/factory/'+pair[0]+'.webp',original:'assets/backgrounds/factory/'+pair[0]+'.png',wide:true,id:pair[0]});});
@@ -861,7 +1078,7 @@ function foldKana(s){return String(s||'').replace(/[ァ-ヶ]/g,function(c){retur
     var fg=(c.fantasy&&c.fantasy.groups&&c.fantasy.groups.files)||[];
     var mons=(typeof fantasyMonsterSets!=='undefined')?fantasyMonsterSets.reduce(function(a,set){return a+set.names.length;},0):402;
     var fch=(typeof fantasyCharacters!=='undefined')?fantasyCharacters.length:0;
-    var vals={characters:chars+'点',scenes:scenes+'点',items:((c.items&&c.items.files)||[]).length+'点',words:((c.words&&c.words.files)||[]).length+'点',toys:((c.toys&&c.toys.files)||[]).length+'点',backgrounds:bgn+'点',monsters:mons+'体',fantasy:(fg.length+fch)+'点'};
+    var vals={characters:chars+'点',scenes:scenes+'点',items:((c.items&&c.items.files)||[]).length+'点',words:((c.words&&c.words.files)||[]).length+'点',toys:((c.toys&&c.toys.files)||[]).length+'点',history:(((c.history&&c.history.figures)||[]).length+((c.history&&c.history.related)||[]).length)+'点',backgrounds:bgn+'点',monsters:mons+'体',fantasy:(fg.length+fch)+'点'};
     spans.forEach(function(sp){var v=vals[sp.getAttribute('data-cat-count')];if(v)sp.textContent=v;});
   }).catch(function(){});
 })();
