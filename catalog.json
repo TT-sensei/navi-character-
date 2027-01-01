@@ -2056,7 +2056,13 @@
     "daily-park.png",
     "daily-schoolyard.png",
     "daily-living-room.png",
-    "daily-riverside.png"
+    "daily-riverside.png",
+    "daily-grassland-path.png",
+    "daily-night-path.png",
+    "daily-beach-boardwalk.png",
+    "daily-play-classroom.png",
+    "daily-cookie-path.png",
+    "daily-stone-plaza.png"
    ],
    "usage": {
     "daily-classroom": "教室・授業",
@@ -2068,7 +2074,13 @@
     "daily-park": "公園・遊び",
     "daily-schoolyard": "校庭・放課後",
     "daily-living-room": "リビング・団らん",
-    "daily-riverside": "川沿い・散歩"
+    "daily-riverside": "川沿い・散歩",
+    "daily-grassland-path": "草原の道・池",
+    "daily-night-path": "夜の道・ほたる",
+    "daily-beach-boardwalk": "浜辺・木の道",
+    "daily-play-classroom": "あそびの教室",
+    "daily-cookie-path": "クッキーの道",
+    "daily-stone-plaza": "石畳の広場"
    }
   },
   "factory": {

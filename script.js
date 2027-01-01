@@ -81,7 +81,13 @@ const dailyBackgrounds=[
   {id:'daily-park',label:'公園・遊び'},
   {id:'daily-schoolyard',label:'校庭・放課後'},
   {id:'daily-living-room',label:'リビング・団らん'},
-  {id:'daily-riverside',label:'川沿い・散歩'}
+  {id:'daily-riverside',label:'川沿い・散歩'},
+  {id:'daily-grassland-path',label:'草原の道・池'},
+  {id:'daily-night-path',label:'夜の道・ほたる'},
+  {id:'daily-beach-boardwalk',label:'浜辺・木の道'},
+  {id:'daily-play-classroom',label:'あそびの教室'},
+  {id:'daily-cookie-path',label:'クッキーの道'},
+  {id:'daily-stone-plaza',label:'石畳の広場'}
 ];
 const fantasyGroups=[
   {id:'group-fantasy-town',label:'ファンタジーの町・出発'},
