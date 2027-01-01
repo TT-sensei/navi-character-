@@ -1292,7 +1292,27 @@
    "gg-kabuto.png",
    "gg-tanabata-sasa.png",
    "gg-uchiage-hanabi.png",
-   "gg-tsukimi-dango.png"
+   "gg-tsukimi-dango.png",
+   "prop-barrel.png",
+   "prop-beach-umbrella.png",
+   "prop-bench.png",
+   "prop-bush.png",
+   "prop-campfire.png",
+   "prop-carousel-tent.png",
+   "prop-cookie-bench.png",
+   "prop-cupcake-house.png",
+   "prop-flower-cluster.png",
+   "prop-gift-box.png",
+   "prop-lantern-post.png",
+   "prop-lollipop-tree.png",
+   "prop-palm-tree.png",
+   "prop-rock.png",
+   "prop-sandcastle.png",
+   "prop-signpost.png",
+   "prop-telescope.png",
+   "prop-tent.png",
+   "prop-treasure-chest.png",
+   "prop-tree.png"
   ],
   "usage": {
    "randoseru": "ランドセル",
@@ -1864,7 +1884,27 @@
    "gg-kabuto": "兜",
    "gg-tanabata-sasa": "七夕の笹",
    "gg-uchiage-hanabi": "打ち上げ花火",
-   "gg-tsukimi-dango": "お月見だんご"
+   "gg-tsukimi-dango": "お月見だんご",
+   "prop-barrel": "木のたる",
+   "prop-beach-umbrella": "ビーチパラソル",
+   "prop-bench": "木のベンチ",
+   "prop-bush": "まるい茂み",
+   "prop-campfire": "たき火",
+   "prop-carousel-tent": "サーカスのテント",
+   "prop-cookie-bench": "クッキーのベンチ",
+   "prop-cupcake-house": "カップケーキの家",
+   "prop-flower-cluster": "花の茂み",
+   "prop-gift-box": "プレゼント箱",
+   "prop-lantern-post": "ランタンの柱",
+   "prop-lollipop-tree": "ペロペロキャンディの木",
+   "prop-palm-tree": "ヤシの木",
+   "prop-rock": "苔むした岩",
+   "prop-sandcastle": "砂の城",
+   "prop-signpost": "木の道しるべ",
+   "prop-telescope": "天体望遠鏡",
+   "prop-tent": "キャンプのテント",
+   "prop-treasure-chest": "宝箱",
+   "prop-tree": "大きな木"
   }
  },
  "words": {
@@ -5789,6 +5829,43 @@
    "sci_d66": "オーロラ",
    "sci_d67": "人工衛星",
    "sci_d68": "流星"
+  }
+ },
+ "medals": {
+  "basePath": "assets/medals",
+  "webBasePath": "assets/web/medals",
+  "note": "naviとかたちの国のごほうびメダル14点（マイルストーン7・かたちマスター7）。512px正方形、透過PNG。",
+  "files": [
+   "medal_star.png",
+   "medal_heart.png",
+   "medal_acorn.png",
+   "medal_zukan_25.png",
+   "medal_zukan_40.png",
+   "medal_crown.png",
+   "medal_zukan_complete.png",
+   "medal_cat_maru.png",
+   "medal_cat_sankaku.png",
+   "medal_cat_shikaku.png",
+   "medal_cat_nagashikaku.png",
+   "medal_cat_hako.png",
+   "medal_cat_tsutsu.png",
+   "medal_cat_tama.png"
+  ],
+  "usage": {
+   "medal_star": "ほしのメダル",
+   "medal_heart": "はなのメダル",
+   "medal_acorn": "どんぐりたんけんメダル",
+   "medal_zukan_25": "きらきらダイヤメダル",
+   "medal_zukan_40": "にじいろリボンメダル",
+   "medal_crown": "ステージマスターおうかん",
+   "medal_zukan_complete": "ずかんグランドマスター",
+   "medal_cat_maru": "まるマスター",
+   "medal_cat_sankaku": "さんかくマスター",
+   "medal_cat_shikaku": "ましかくマスター",
+   "medal_cat_nagashikaku": "ながしかくマスター",
+   "medal_cat_hako": "はこマスター",
+   "medal_cat_tsutsu": "つつマスター",
+   "medal_cat_tama": "たまマスター"
   }
  }
 }
